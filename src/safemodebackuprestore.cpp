@@ -52,6 +52,10 @@ SafeModeBackupRestore::SafeModeBackupRestore(const QString &homeDir, QObject *pa
 {
     updateBackupCategoryRoots();
     updateAvailableCategories();
+
+    // set sensible selections based on available sources that were initialized by updateAvailableCategories()
+    m_backupCategories->selectDefaultCategories();
+    m_restoreCategories->selectDefaultCategories();
 }
 
 SafeModeBackupRestore::~SafeModeBackupRestore()
@@ -217,8 +221,7 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
     m_categoryCopies.reserve(m_categoryInfo.size());
 
     for (const auto &info : m_categoryInfo) {
-        const QSet<QString> &relativeSourcePaths = m_availableBackupSourcePaths.value(info.category);
-        if (relativeSourcePaths.isEmpty()) {
+        if (!m_backupCategories->isSelected(info.category)) {
             continue;
         }
 
@@ -227,6 +230,8 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
                       "%1: Backing up files to `%2`",
                       info.logTitle(),
                       info.backupCategoryRoot));
+
+        const QSet<QString> &relativeSourcePaths = m_availableBackupSourcePaths.value(info.category);
 
         if (!prepareCopy(info,
                          relativeSourcePaths,
@@ -268,8 +273,7 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
     m_categoryCopies.reserve(m_categoryInfo.size());
 
     for (const auto &info : m_categoryInfo) {
-        const QSet<QString> &relativeSourcePaths = m_availableRestoreSourcePaths.value(info.category);
-        if (relativeSourcePaths.isEmpty()) {
+        if (!m_restoreCategories->isSelected(info.category)) {
             continue;
         }
 
@@ -278,6 +282,8 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
                       "%1: Restoring backup files from `%2`",
                       info.logTitle(),
                       info.backupCategoryRoot));
+
+        const QSet<QString> &relativeSourcePaths = m_availableRestoreSourcePaths.value(info.category);
 
         if (!prepareCopy(info,
                          relativeSourcePaths,
@@ -310,6 +316,9 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
         model->setSuccessful(category, success);
         if (success) {
             oppositeModel->setAvailable(category, true);
+
+            // Pre-select for restoring, in case the user wants to move it back right away.
+            oppositeModel->setSelected(category, true);
 
             const auto *info = categoryInfoFor(category);
             const QString categoryTitle = info ? info->logTitle() : "<error>"_L1;
