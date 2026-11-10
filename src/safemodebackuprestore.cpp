@@ -7,14 +7,19 @@
 #include "safemodebackuprestore.h"
 
 #include <KIO/MkpathJob>
+#include <KIO/OpenFileManagerWindowJob>
 #include <KIO/OpenUrlJob>
 #include <KJob>
+#include <KLocalizedString>
 
+#include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
+#include <QTextStream>
 
 #include <algorithm>
 
+#include "safemodebackupcategories.h"
 #include "welcome_debug.h"
 
 using namespace Qt::StringLiterals;
@@ -91,11 +96,13 @@ CategoryModel *SafeModeBackupRestore::restoreCategories() const
 
 void SafeModeBackupRestore::resetSuccessfulBackupCategories()
 {
+    resetUserLog();
     m_backupCategories->resetSuccessful();
 }
 
 void SafeModeBackupRestore::resetSuccessfulRestoreCategories()
 {
+    resetUserLog();
     m_restoreCategories->resetSuccessful();
 }
 
@@ -198,6 +205,14 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
     }
     updateAvailableCategories();
 
+    QDir backupDir(backupDirInfo.filePath());
+
+    resetUserLog(backupDir.filePath(QDateTime::currentDateTime().toString(u"yyyy-MM-dd hhmm.ss 'Customizations Backup Log.txt'")));
+
+    userLog(MessageType::Intention,
+            i18nc("@info:status restore log - %1 is a folder path", "Resetting customizations and creating backup in `%1`", backupDir.path()));
+    userLog(MessageType::CosmeticSpacing, "=====\n"_L1);
+
     m_categoryCopies.clear();
     m_categoryCopies.reserve(m_categoryInfo.size());
 
@@ -206,6 +221,13 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
         if (relativeSourcePaths.isEmpty()) {
             continue;
         }
+
+        userLog(MessageType::Intention,
+                i18nc("@info:status backup log - %1 is a backup category, %2 is a folder path",
+                      "%1: Backing up files to `%2`",
+                      info.logTitle(),
+                      info.backupCategoryRoot));
+
         if (!prepareCopy(info,
                          relativeSourcePaths,
                          QUrl::fromLocalFile(info.origDirRoot),
@@ -216,9 +238,11 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
         }
     }
 
+    userLog(MessageType::CosmeticSpacing, ""_L1);
+
     std::vector<CategoryCopyState> copies = std::move(m_categoryCopies);
     m_categoryCopies = {};
-    return startCopyOperation(std::move(copies), m_backupCategories, m_restoreCategories);
+    return startCopyOperation(std::move(copies), Operation::Backup, m_backupCategories, m_restoreCategories);
 }
 
 bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
@@ -235,6 +259,11 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
     }
     updateAvailableCategories();
 
+    resetUserLog(backupDir.filePath(QDateTime::currentDateTime().toString(u"yyyy-MM-dd hhmm.ss 'Customizations Restore Log.txt'")));
+
+    userLog(MessageType::Intention, i18nc("@info:status restore log - %1 is a folder path", "Restoring customizations backup from `%1`", backupDir.path()));
+    userLog(MessageType::CosmeticSpacing, "=====\n"_L1);
+
     m_categoryCopies.clear();
     m_categoryCopies.reserve(m_categoryInfo.size());
 
@@ -243,6 +272,13 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
         if (relativeSourcePaths.isEmpty()) {
             continue;
         }
+
+        userLog(MessageType::Intention,
+                i18nc("@info:status restore log - %1 is a backup category, %2 is a folder path",
+                      "%1: Restoring backup files from `%2`",
+                      info.logTitle(),
+                      info.backupCategoryRoot));
+
         if (!prepareCopy(info,
                          relativeSourcePaths,
                          QUrl::fromLocalFile(info.backupCategoryRoot),
@@ -253,54 +289,171 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
         }
     }
 
+    userLog(MessageType::CosmeticSpacing, ""_L1);
+
     std::vector<CategoryCopyState> copies = std::move(m_categoryCopies);
     m_categoryCopies = {};
-    return startCopyOperation(std::move(copies), m_restoreCategories, m_backupCategories);
+    return startCopyOperation(std::move(copies), Operation::Restore, m_restoreCategories, m_backupCategories);
 }
 
-bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> copies, CategoryModel *model, CategoryModel *oppositeModel)
+bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> copies, Operation operation, CategoryModel *model, CategoryModel *oppositeModel)
 {
     if (copies.empty()) {
-        qCWarning(WELCOME_LOG) << "No customization categories with source files were selected";
+        userLog(MessageType::Error, i18nc("@info:status backup/restore log", "No customization categories were selected; nothing to do."));
         return false;
     }
 
     m_copyOperation = std::make_unique<CategoryCopyOperation>(std::move(copies));
-    CategoryCopyOperation *operation = m_copyOperation.get();
+    CategoryCopyOperation *copyOperation = m_copyOperation.get();
 
-    QObject::connect(operation, &CategoryCopyOperation::categoryFinished, this, [model, oppositeModel](Category category, bool successful) {
-        model->setSuccessful(category, successful);
-        if (successful) {
+    QObject::connect(copyOperation, &CategoryCopyOperation::categoryFinished, this, [this, operation, model, oppositeModel](Category category, bool success) {
+        model->setSuccessful(category, success);
+        if (success) {
             oppositeModel->setAvailable(category, true);
+
+            const auto *info = categoryInfoFor(category);
+            const QString categoryTitle = info ? info->logTitle() : "<error>"_L1;
+            const QString categoryBackupRoot = info ? info->backupCategoryRoot : "<error>"_L1;
+
+            switch (operation) {
+            case Operation::Backup:
+                userLog(MessageType::Progress,
+                        i18nc("@info:status successful backup/restore log - %1 is a backup category, %2 is a folder path",
+                              "%1: Successfully reset and backed up into `%2`",
+                              categoryTitle,
+                              categoryBackupRoot));
+                break;
+            case Operation::Restore:
+                userLog(MessageType::Progress,
+                        i18nc("@info:status successful backup/restore log - %1 is a backup category, %2 is a folder path",
+                              "%1: Successfully restored from `%2`",
+                              categoryTitle,
+                              categoryBackupRoot));
+                break;
+            }
+            userLog(MessageType::CosmeticSpacing, ""_L1);
         }
     });
-    QObject::connect(operation, &CategoryCopyOperation::finished, this, [this](bool successful) {
+    QObject::connect(copyOperation, &CategoryCopyOperation::categoryError, this, [this](Category category, const QString &errorString) {
+        const auto *info = categoryInfoFor(category);
+        const QString categoryTitle = info ? info->logTitle() : "<error>"_L1;
+        userLog(MessageType::Error,
+                i18nc("@info:status backup/restore log error - %1 is a backup category, %2 is the error message", "%1: %2", categoryTitle, errorString));
+    });
+    QObject::connect(copyOperation, &CategoryCopyOperation::finished, this, [this, operation](bool successful) {
         qCDebug(WELCOME_LOG) << "CategoryCopyOperation finished, successful:" << successful;
-        if (!successful) {
+
+        const bool isBackup = operation == Operation::Backup;
+        if (successful) {
+            userLog(MessageType::Progress,
+                    isBackup ? i18nc("@info:status backup log", "Customizations were successfully backed up.")
+                             : i18nc("@info:status restore log", "Customizations were successfully restored."));
+        } else {
             qCWarning(WELCOME_LOG) << "Could not complete customization copy operation";
+            userLog(MessageType::Error,
+                    isBackup ? i18nc("@info:status backup log", "Errors encountered while backing up customizations, see above.")
+                             : i18nc("@info:status restore log", "Errors encountered while restoring customizations, see above."));
         }
+
         updateAvailableCategories();
         m_copyOperation.release()->deleteLater(); // make sure any leftover temp directories get cleaned up right away
     });
 
-    if (!operation->prepare()) {
+    if (!copyOperation->prepare()) {
+        userLog(MessageType::Error,
+                i18nc("@info:status backup/restore log error", "Could not prepare temporary directories for the backup/restore operation."));
         m_copyOperation.reset();
         return false;
     }
 
-    operation->start();
+    copyOperation->start();
     return true;
 }
 
-void SafeModeBackupRestore::openBackupDir()
+const CategoryInfo *SafeModeBackupRestore::categoryInfoFor(Category category) const
 {
-    auto job = new KIO::OpenUrlJob(m_backupDir);
-    QObject::connect(job, &KJob::result, this, [](KJob *openJob) {
+    for (const auto &info : m_categoryInfo) {
+        if (info.category == category) {
+            return &info;
+        }
+    }
+    return nullptr;
+}
+
+void SafeModeBackupRestore::userLog(MessageType msgType, const QString &msg)
+{
+    if (m_userLogFile.isOpen()) {
+        QTextStream out(&m_userLogFile);
+
+        if (msgType == MessageType::Error) {
+            out << "🗙 ";
+        } else if (msgType == MessageType::Warning) {
+            out << "❗ ";
+        } else if (msgType == MessageType::Progress) {
+            out << "✓ ";
+        }
+
+        out << msg << "\n";
+
+        if (msgType == MessageType::Error) {
+            qCCritical(WELCOME_LOG) << msg;
+            if (!m_hasUserLogError) {
+                m_hasUserLogError = true;
+                Q_EMIT userLogErrorChanged();
+            }
+        } else if (msgType != MessageType::CosmeticSpacing) {
+            qCInfo(WELCOME_LOG) << msg;
+        }
+    }
+}
+
+void SafeModeBackupRestore::resetUserLog(const QString &filepath)
+{
+    if (m_hasUserLogError) {
+        m_hasUserLogError = false;
+        Q_EMIT userLogErrorChanged();
+    }
+
+    if (m_userLogFile.isOpen()) {
+        m_userLogFile.close();
+    }
+
+    if (!filepath.isEmpty()) {
+        m_userLogFile.setFileName(filepath);
+
+        if (!m_userLogFile.open(QIODeviceBase::Append | QIODevice::Text)) {
+            m_hasUserLogError = true;
+            Q_EMIT userLogErrorChanged();
+            return;
+        }
+    }
+}
+
+bool SafeModeBackupRestore::hasUserLogError() const
+{
+    return m_hasUserLogError;
+}
+
+void SafeModeBackupRestore::openUserLog()
+{
+    auto job = new KIO::OpenUrlJob(QUrl::fromLocalFile(m_userLogFile.fileName()));
+    QObject::connect(job, &KJob::result, this, [this](KJob *openJob) {
         if (openJob->error()) {
-            qCWarning(WELCOME_LOG) << "Could not open backup dir:" << openJob->errorString();
+            qCWarning(WELCOME_LOG) << openJob->errorString();
         }
     });
     job->start();
+}
+
+void SafeModeBackupRestore::openBackupDirWithHighlightedUserLog()
+{
+    auto job = KIO::highlightInFileManager({QUrl::fromLocalFile(m_userLogFile.fileName())});
+    QObject::connect(job, &KJob::result, this, [this, fileName = m_userLogFile.fileName()](KJob *openJob) {
+        if (openJob->error()) {
+            qCWarning(WELCOME_LOG) << "Could not open backup dir (with user log" << fileName << "highlighted):" << openJob->errorString();
+        }
+    });
+    // highlightInFileManager() starts the job automatically
 }
 
 #include "moc_safemodebackuprestore.cpp"

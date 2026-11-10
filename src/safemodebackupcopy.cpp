@@ -13,6 +13,7 @@
 #include <KIO/JobUiDelegateFactory>
 #include <KJob>
 #include <KJobUiDelegate>
+#include <KLocalizedString>
 
 #include <QDir>
 #include <QFileInfo>
@@ -51,6 +52,7 @@ class SequentialCompositeJob : public KCompositeJob
 public:
     bool addSubjob(KJob *job) override; // original addSubjob() is protected, so we can't use it directly
     void start() override;
+    QString errorString() const override;
 
     void setAbortOnError(bool abortOnError);
 
@@ -76,6 +78,11 @@ void SequentialCompositeJob::start()
     } else {
         emitResult();
     }
+}
+
+QString SequentialCompositeJob::errorString() const
+{
+    return errorText();
 }
 
 void SequentialCompositeJob::setAbortOnError(bool shouldAbort)
@@ -245,6 +252,7 @@ void CategoryCopyOperation::startCopyPhase()
 
         QObject::connect(categoryJob.get(), &KJob::result, this, [this, category = copy.category](KJob *job) {
             if (job->error()) {
+                Q_EMIT categoryError(category, job->errorString());
                 Q_EMIT categoryFinished(category, false);
             }
         });
@@ -283,7 +291,7 @@ void CategoryCopyOperation::startCommitPhase()
         }
 
         QObject::connect(moveJob, &KJob::infoMessage, compositeJobPtr, &KJob::infoMessage);
-        QObject::connect(moveJob, &KJob::result, this, [this, i](KJob *job) {
+        QObject::connect(moveJob, &KJob::result, this, [this, i, category = copy.category](KJob *job) {
             CategoryCopyState &committedCopy = m_copyStates[i];
             // If all files were moved out of tempTargetRoot, no files were skipped and we consider the commit successful.
             committedCopy.wasCommitted = !job->error() && !filesExistInTemporaryDirectory(committedCopy.tempTargetRoot.toLocalFile());
@@ -291,7 +299,8 @@ void CategoryCopyOperation::startCommitPhase()
             if (!committedCopy.wasCommitted) {
                 qCWarning(WELCOME_LOG) << "Could not fully commit temporary target directory:" << committedCopy.tempTargetRootParentPath;
                 m_allSuccessful = false;
-                Q_EMIT categoryFinished(committedCopy.category, false);
+                Q_EMIT categoryError(category, job->error() ? job->errorString() : i18nc("@info:status backup/restore log error", "Some files were not moved"));
+                Q_EMIT categoryFinished(category, false);
             }
         });
         QObject::connect(moveJob, &KJob::result, compositeJobPtr, [compositeJobPtr](KJob *job) {
@@ -342,7 +351,10 @@ void CategoryCopyOperation::startDeletePhase()
             }
         }
 
-        QObject::connect(categoryDeleteJob.get(), &KJob::result, this, [this, i](KJob *job) {
+        QObject::connect(categoryDeleteJob.get(), &KJob::result, this, [this, i, category = copy.category](KJob *job) {
+            if (job->error()) {
+                Q_EMIT categoryError(category, job->errorString());
+            }
             finishCopy(static_cast<int>(i), !job->error());
         });
 

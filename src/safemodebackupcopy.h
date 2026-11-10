@@ -52,6 +52,7 @@ public:
 
 Q_SIGNALS:
     void categoryFinished(Category category, bool successful);
+    void categoryError(Category category, const QString &errorString);
     void finished(bool successful);
 
 private:
