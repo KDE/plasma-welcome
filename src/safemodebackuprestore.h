@@ -19,6 +19,7 @@
 #include <memory>
 #include <vector>
 
+class KDirWatch;
 class KJob;
 
 class SafeModeBackupRestore : public QObject
@@ -90,11 +91,18 @@ private:
     void userLog(MessageType, const QString &msg);
     void resetUserLog(const QString &filepath = QString());
 
+    void activateDirWatches();
+    void suspendDirWatches();
+
 private:
     QUrl m_backupDir;
     std::vector<CategoryInfo> m_categoryInfo;
     CategoryModel *m_backupCategories = nullptr;
     CategoryModel *m_restoreCategories = nullptr;
+    KDirWatch *m_origDirWatch = nullptr;
+    KDirWatch *m_backupDirWatch = nullptr;
+    QSet<QString> m_origDirWatches;
+    QSet<QString> m_backupDirWatches;
     QHash<Category, QSet<QString>> m_availableBackupSourcePaths;
     QHash<Category, QSet<QString>> m_availableRestoreSourcePaths;
     std::vector<CategoryCopyState> m_categoryCopies;
