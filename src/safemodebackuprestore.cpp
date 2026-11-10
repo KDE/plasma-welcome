@@ -48,9 +48,9 @@ QUrl subPathUrl(const QUrl &url, const QString &subdirname)
 SafeModeBackupRestore::SafeModeBackupRestore(const QString &homeDir, QObject *parent)
     : QObject(parent)
     , m_backupDir(homeDir.isEmpty() ? QUrl() : QUrl::fromLocalFile(homeDir + "/Customizations Backup"_L1))
-    , m_categoryInfo(SafeModeBackup::makeCategoryInfo())
-    , m_backupCategories(new CategoryModel(m_categoryInfo, Operation::Backup, this))
-    , m_restoreCategories(new CategoryModel(m_categoryInfo, Operation::Restore, this))
+    , m_categoryTree(SafeModeBackup::makeCategoryTree(homeDir))
+    , m_backupCategories(new CategoryModel(m_categoryTree, Operation::Backup, this))
+    , m_restoreCategories(new CategoryModel(m_categoryTree, Operation::Restore, this))
     , m_origDirWatch(new KDirWatch(this))
     , m_backupDirWatch(new KDirWatch(this))
 {
@@ -99,7 +99,7 @@ QUrl SafeModeBackupRestore::backupDir() const
 
 void SafeModeBackupRestore::updateBackupCategoryRoots()
 {
-    for (auto &info : m_categoryInfo) {
+    for (auto &info : m_categoryTree.categories) {
         info.backupCategoryRoot = m_backupDir.isLocalFile() ? subPath(m_backupDir.toLocalFile(), info.backupSubDirName) : QString();
     }
 }
@@ -117,13 +117,13 @@ CategoryModel *SafeModeBackupRestore::restoreCategories() const
 void SafeModeBackupRestore::resetSuccessfulBackupCategories()
 {
     resetUserLog();
-    m_backupCategories->resetSuccessful();
+    m_backupCategories->resetCategoryResults();
 }
 
 void SafeModeBackupRestore::resetSuccessfulRestoreCategories()
 {
     resetUserLog();
-    m_restoreCategories->resetSuccessful();
+    m_restoreCategories->resetCategoryResults();
 }
 
 QList<QUrl> SafeModeBackupRestore::conflictingPathsForCategory(const CategoryInfo &categoryInfo, const QUrl &categoryTargetDir) const
@@ -154,24 +154,24 @@ QList<QUrl> SafeModeBackupRestore::conflictingPathsForCategory(const CategoryInf
 
 void SafeModeBackupRestore::updateConflicts()
 {
-    for (const auto &info : m_categoryInfo) {
-        m_backupCategories->setConflictingPaths(info.category, conflictingPathsForCategory(info, QUrl::fromLocalFile(info.backupCategoryRoot)));
-        m_restoreCategories->setConflictingPaths(info.category, conflictingPathsForCategory(info, QUrl::fromLocalFile(info.origDirRoot)));
+    for (const auto &info : m_categoryTree.categories) {
+        m_backupCategories->setCategoryConflictingPaths(info.category, conflictingPathsForCategory(info, QUrl::fromLocalFile(info.backupCategoryRoot)));
+        m_restoreCategories->setCategoryConflictingPaths(info.category, conflictingPathsForCategory(info, QUrl::fromLocalFile(info.origDirRoot)));
     }
 }
 
 void SafeModeBackupRestore::updateAvailableCategories()
 {
-    for (const auto &info : m_categoryInfo) {
+    for (const auto &info : m_categoryTree.categories) {
         auto &sources = m_availableBackupSourcePaths[info.category];
         sources = info.existingSourcePaths(info.origDirRoot);
-        m_backupCategories->setAvailable(info.category, !sources.isEmpty());
+        m_backupCategories->setCategoryAvailable(info.category, !sources.isEmpty());
     }
 
-    for (const auto &info : m_categoryInfo) {
+    for (const auto &info : m_categoryTree.categories) {
         auto &sources = m_availableRestoreSourcePaths[info.category];
         sources = info.existingSourcePaths(info.backupCategoryRoot);
-        m_restoreCategories->setAvailable(info.category, !sources.isEmpty());
+        m_restoreCategories->setCategoryAvailable(info.category, !sources.isEmpty());
     }
 
     updateConflicts();
@@ -234,17 +234,19 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
     userLog(MessageType::CosmeticSpacing, "=====\n"_L1);
 
     m_categoryCopies.clear();
-    m_categoryCopies.reserve(m_categoryInfo.size());
+    m_categoryCopies.reserve(m_categoryTree.categories.size());
 
-    for (const auto &info : m_categoryInfo) {
-        if (!m_backupCategories->isSelected(info.category)) {
+    m_backupCategories->resetCategoryResultsOf({Result::Failed});
+
+    for (const auto &info : m_categoryTree.categories) {
+        if (!m_backupCategories->isCategorySelected(info.category)) {
             continue;
         }
 
         userLog(MessageType::Intention,
                 i18nc("@info:status backup log - %1 is a backup category, %2 is a folder path",
                       "%1: Backing up files to `%2`",
-                      info.logTitle(),
+                      info.logTitle,
                       info.backupCategoryRoot));
 
         const QSet<QString> &relativeSourcePaths = m_availableBackupSourcePaths.value(info.category);
@@ -254,6 +256,7 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
                          QUrl::fromLocalFile(info.origDirRoot),
                          QUrl::fromLocalFile(info.backupCategoryRoot),
                          SourceHandlingAfterCommit::Delete)) {
+            m_backupCategories->setCategoryResult(info.category, Result::Failed);
             m_categoryCopies.clear();
             return false;
         }
@@ -286,17 +289,19 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
     userLog(MessageType::CosmeticSpacing, "=====\n"_L1);
 
     m_categoryCopies.clear();
-    m_categoryCopies.reserve(m_categoryInfo.size());
+    m_categoryCopies.reserve(m_categoryTree.categories.size());
 
-    for (const auto &info : m_categoryInfo) {
-        if (!m_restoreCategories->isSelected(info.category)) {
+    m_restoreCategories->resetCategoryResultsOf({Result::Failed});
+
+    for (const auto &info : m_categoryTree.categories) {
+        if (!m_restoreCategories->isCategorySelected(info.category)) {
             continue;
         }
 
         userLog(MessageType::Intention,
                 i18nc("@info:status restore log - %1 is a backup category, %2 is a folder path",
                       "%1: Restoring backup files from `%2`",
-                      info.logTitle(),
+                      info.logTitle,
                       info.backupCategoryRoot));
 
         const QSet<QString> &relativeSourcePaths = m_availableRestoreSourcePaths.value(info.category);
@@ -306,6 +311,7 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
                          QUrl::fromLocalFile(info.backupCategoryRoot),
                          QUrl::fromLocalFile(info.origDirRoot),
                          SourceHandlingAfterCommit::DeleteAndPruneEmptyDirs)) {
+            m_restoreCategories->setCategoryResult(info.category, Result::Failed);
             m_categoryCopies.clear();
             return false;
         }
@@ -325,19 +331,24 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
         return false;
     }
 
+    for (const auto &copy : copies) {
+        model->setCategoryResult(copy.category, Result::Operating);
+    }
+
     m_copyOperation = std::make_unique<CategoryCopyOperation>(std::move(copies));
     CategoryCopyOperation *copyOperation = m_copyOperation.get();
 
     QObject::connect(copyOperation, &CategoryCopyOperation::categoryFinished, this, [this, operation, model, oppositeModel](Category category, bool success) {
-        model->setSuccessful(category, success);
+        model->setCategoryResult(category, success ? Result::Succeeded : Result::Failed);
+
         if (success) {
-            oppositeModel->setAvailable(category, true);
+            oppositeModel->setCategoryAvailable(category, true);
 
             // Pre-select for restoring, in case the user wants to move it back right away.
-            oppositeModel->setSelected(category, true);
+            oppositeModel->setCategorySelected(category, true);
 
             const auto *info = categoryInfoFor(category);
-            const QString categoryTitle = info ? info->logTitle() : "<error>"_L1;
+            const QString categoryTitle = info ? info->logTitle : "<error>"_L1;
             const QString categoryBackupRoot = info ? info->backupCategoryRoot : "<error>"_L1;
 
             switch (operation) {
@@ -361,12 +372,15 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
     });
     QObject::connect(copyOperation, &CategoryCopyOperation::categoryError, this, [this](Category category, const QString &errorString) {
         const auto *info = categoryInfoFor(category);
-        const QString categoryTitle = info ? info->logTitle() : "<error>"_L1;
+        const QString categoryTitle = info ? info->logTitle : "<error>"_L1;
         userLog(MessageType::Error,
                 i18nc("@info:status backup/restore log error - %1 is a backup category, %2 is the error message", "%1: %2", categoryTitle, errorString));
     });
-    QObject::connect(copyOperation, &CategoryCopyOperation::finished, this, [this, operation](bool successful) {
+    QObject::connect(copyOperation, &CategoryCopyOperation::finished, this, [this, operation, model](bool successful) {
         qCDebug(WELCOME_LOG) << "CategoryCopyOperation finished, successful:" << successful;
+
+        // Any category that still has an Operating result didn't report back. Reset it to NotAttempted.
+        model->resetCategoryResultsOf({Result::Operating});
 
         const bool isBackup = operation == Operation::Backup;
         if (successful) {
@@ -387,6 +401,7 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
     suspendDirWatches();
 
     if (!copyOperation->prepare()) {
+        model->resetCategoryResultsOf({Result::Operating});
         userLog(MessageType::Error,
                 i18nc("@info:status backup/restore log error", "Could not prepare temporary directories for the backup/restore operation."));
         m_copyOperation.reset();
@@ -400,7 +415,7 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
 
 const CategoryInfo *SafeModeBackupRestore::categoryInfoFor(Category category) const
 {
-    for (const auto &info : m_categoryInfo) {
+    for (const auto &info : m_categoryTree.categories) {
         if (info.category == category) {
             return &info;
         }
@@ -552,7 +567,7 @@ void SafeModeBackupRestore::activateDirWatches()
     QSet<QString> origDirWatches;
     QSet<QString> backupSubDirWatches;
 
-    for (const auto &info : m_categoryInfo) {
+    for (const auto &info : m_categoryTree.categories) {
         QString backupSubDir = info.backupCategoryRoot;
 
         collectWatchDirsForSource(info, info.origDirRoot, origDirWatches);
@@ -586,5 +601,4 @@ void SafeModeBackupRestore::suspendDirWatches()
     }
     m_backupDirWatches.clear();
 }
-
 #include "moc_safemodebackuprestore.cpp"

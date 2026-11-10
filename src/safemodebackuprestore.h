@@ -96,7 +96,7 @@ private:
 
 private:
     QUrl m_backupDir;
-    std::vector<CategoryInfo> m_categoryInfo;
+    SafeModeBackup::CategoryTree m_categoryTree;
     CategoryModel *m_backupCategories = nullptr;
     CategoryModel *m_restoreCategories = nullptr;
     KDirWatch *m_origDirWatch = nullptr;
