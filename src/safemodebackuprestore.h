@@ -73,6 +73,8 @@ private:
     using SourceHandlingAfterCommit = SafeModeBackup::SourceHandlingAfterCommit;
 
     void updateBackupCategoryRoots();
+    bool isBackupDirAllowed(const QUrl &dir) const;
+
     QList<QUrl> conflictingPathsForCategory(const CategoryInfo &, const QUrl &categoryTargetDir) const;
     void updateConflicts();
     bool prepareCopy(const CategoryInfo &info,
