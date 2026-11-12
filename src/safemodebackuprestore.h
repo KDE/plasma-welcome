@@ -33,6 +33,7 @@ private:
     Q_PROPERTY(SafeModeBackup::CategoryModel *backupCategories READ backupCategories CONSTANT FINAL)
     Q_PROPERTY(SafeModeBackup::CategoryModel *restoreCategories READ restoreCategories CONSTANT FINAL)
     Q_PROPERTY(bool hasUserLogError READ hasUserLogError NOTIFY userLogErrorChanged FINAL)
+    Q_PROPERTY(bool isOperating READ isOperating NOTIFY isOperatingChanged FINAL)
 
 public:
     SafeModeBackupRestore(const QString &homeDir, QObject *parent = nullptr);
@@ -50,6 +51,7 @@ public:
     Q_INVOKABLE void resetSuccessfulRestoreCategories();
 
     bool hasUserLogError() const;
+    bool isOperating() const;
 
     Q_SCRIPTABLE bool moveCustomizationsToBackupDir(KJob *previousJob = nullptr);
     Q_SCRIPTABLE void openBackupDirWithHighlightedUserLog();
@@ -59,6 +61,7 @@ public:
 Q_SIGNALS:
     void backupDirChanged();
     void userLogErrorChanged();
+    void isOperatingChanged();
 
 private:
     using Category = SafeModeBackup::Category;
@@ -78,6 +81,7 @@ private:
                      const QUrl &targetRoot,
                      SourceHandlingAfterCommit sourceHandling);
     bool startCopyOperation(std::vector<CategoryCopyState> copies, Operation operation, CategoryModel *model, CategoryModel *oppositeModel);
+    void setOperating(bool operating);
 
     const CategoryInfo *categoryInfoFor(Category category) const;
 
@@ -109,4 +113,5 @@ private:
     std::unique_ptr<CategoryCopyOperation> m_copyOperation;
     QFile m_userLogFile;
     bool m_hasUserLogError = false;
+    bool m_isOperating = false;
 };
