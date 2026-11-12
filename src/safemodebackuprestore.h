@@ -59,11 +59,16 @@ private:
     using CategoryModel = SafeModeBackup::CategoryModel;
     using CategoryCopyState = SafeModeBackup::CategoryCopyState;
     using CategoryCopyOperation = SafeModeBackup::CategoryCopyOperation;
+    using SourceHandlingAfterCommit = SafeModeBackup::SourceHandlingAfterCommit;
 
     void updateBackupCategoryRoots();
     QList<QUrl> conflictingPathsForCategory(const CategoryInfo &, const QUrl &categoryTargetDir) const;
     void updateConflicts();
-    bool prepareCopy(const CategoryInfo &info, const QSet<QString> &relativeSourcePaths, const QUrl &sourceRoot, const QUrl &targetRoot);
+    bool prepareCopy(const CategoryInfo &info,
+                     const QSet<QString> &relativeSourcePaths,
+                     const QUrl &sourceRoot,
+                     const QUrl &targetRoot,
+                     SourceHandlingAfterCommit sourceHandling);
     bool startCopyOperation(std::vector<CategoryCopyState> copies, CategoryModel *model, CategoryModel *oppositeModel);
 
 private:

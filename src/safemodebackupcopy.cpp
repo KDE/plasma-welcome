@@ -16,8 +16,10 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <QList>
 #include <QTemporaryDir>
 
+#include <algorithm> // std::ranges::sort
 #include <ranges> // std::views::enumerate
 
 #include "welcome_debug.h"
@@ -138,6 +140,25 @@ bool filesExistInTemporaryDirectory(const QString &path)
 {
     const QDir dir(path);
     return dir.exists() && !dir.entryInfoList(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot).isEmpty();
+}
+
+void insertParentDirs(const QString &sourceRoot, const QString &relativePath, QSet<QString> &dirs)
+{
+    if (sourceRoot.isEmpty()) {
+        return;
+    }
+    dirs.insert(sourceRoot);
+
+    QString relativeDir = QFileInfo(relativePath).path();
+    while (!relativeDir.isEmpty() && relativeDir != u"."_s) {
+        const QString absoluteDir = subPath(sourceRoot, relativeDir);
+        if (dirs.contains(absoluteDir)) {
+            // This directory and all of its ancestors are already queued.
+            break;
+        }
+        dirs.insert(absoluteDir);
+        relativeDir = QFileInfo(relativeDir).path();
+    }
 }
 } // anonymous namespace
 
@@ -304,10 +325,11 @@ void CategoryCopyOperation::startDeletePhase()
             continue;
         }
 
-        if (!copy.deleteSource) {
+        if (copy.sourceHandling == SourceHandlingAfterCommit::Keep) {
             finishCopy(static_cast<int>(i), true);
             continue;
         }
+        Q_ASSERT(copy.sourceHandling == SourceHandlingAfterCommit::Delete || copy.sourceHandling == SourceHandlingAfterCommit::DeleteAndPruneEmptyDirs);
 
         auto categoryDeleteJob = std::make_unique<SequentialCompositeJob>();
         categoryDeleteJob->setAbortOnError(false);
@@ -349,6 +371,21 @@ void CategoryCopyOperation::finishCopy(int copyStateIndex, bool successful)
     }
 
     QDir(copy.tempTargetRootParentPath).removeRecursively();
+
+    if (copy.sourceHandling == SourceHandlingAfterCommit::DeleteAndPruneEmptyDirs) {
+        QSet<QString> dirsToPrune;
+        for (const QString &relativePath : copy.relativeSourcePaths) {
+            insertParentDirs(copy.sourceRoot.toLocalFile(), relativePath, dirsToPrune);
+        }
+
+        // Children sort after their parents, so remove in reverse order.
+        QList<QString> dirs = dirsToPrune.values();
+        std::ranges::sort(dirs);
+        for (auto it = dirs.crbegin(); it != dirs.crend(); ++it) {
+            QDir().rmdir(*it);
+        }
+    }
+
     Q_EMIT categoryFinished(copy.category, successful);
 }
 

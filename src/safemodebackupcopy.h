@@ -17,6 +17,12 @@
 
 namespace SafeModeBackup
 {
+enum class SourceHandlingAfterCommit {
+    Keep,
+    Delete,
+    DeleteAndPruneEmptyDirs,
+};
+
 // State for one category's multi-phase staged copy/move operation.
 struct CategoryCopyState {
     Category category = -1;
@@ -27,7 +33,7 @@ struct CategoryCopyState {
     QString tempTargetRootParentPath;
     QSet<QString> relativeSourcePaths;
     bool wasCommitted = false;
-    bool deleteSource = true;
+    SourceHandlingAfterCommit sourceHandling = SourceHandlingAfterCommit::Delete;
 };
 
 // Single-use copy/move execution handler.

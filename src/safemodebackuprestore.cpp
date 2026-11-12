@@ -150,7 +150,11 @@ void SafeModeBackupRestore::updateAvailableCategories()
     updateConflicts();
 }
 
-bool SafeModeBackupRestore::prepareCopy(const CategoryInfo &info, const QSet<QString> &relativeSourcePaths, const QUrl &sourceRoot, const QUrl &targetRoot)
+bool SafeModeBackupRestore::prepareCopy(const CategoryInfo &info,
+                                        const QSet<QString> &relativeSourcePaths,
+                                        const QUrl &sourceRoot,
+                                        const QUrl &targetRoot,
+                                        SourceHandlingAfterCommit sourceHandling)
 {
     if (relativeSourcePaths.isEmpty()) {
         return true;
@@ -166,6 +170,7 @@ bool SafeModeBackupRestore::prepareCopy(const CategoryInfo &info, const QSet<QSt
     copy.sourceRoot = sourceRoot;
     copy.targetRoot = targetRoot;
     copy.relativeSourcePaths = relativeSourcePaths;
+    copy.sourceHandling = sourceHandling;
     m_categoryCopies.push_back(std::move(copy));
     return true;
 }
@@ -201,7 +206,11 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
         if (relativeSourcePaths.isEmpty()) {
             continue;
         }
-        if (!prepareCopy(info, relativeSourcePaths, QUrl::fromLocalFile(info.origDirRoot), QUrl::fromLocalFile(info.backupCategoryRoot))) {
+        if (!prepareCopy(info,
+                         relativeSourcePaths,
+                         QUrl::fromLocalFile(info.origDirRoot),
+                         QUrl::fromLocalFile(info.backupCategoryRoot),
+                         SourceHandlingAfterCommit::Delete)) {
             m_categoryCopies.clear();
             return false;
         }
@@ -234,7 +243,11 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
         if (relativeSourcePaths.isEmpty()) {
             continue;
         }
-        if (!prepareCopy(info, relativeSourcePaths, QUrl::fromLocalFile(info.backupCategoryRoot), QUrl::fromLocalFile(info.origDirRoot))) {
+        if (!prepareCopy(info,
+                         relativeSourcePaths,
+                         QUrl::fromLocalFile(info.backupCategoryRoot),
+                         QUrl::fromLocalFile(info.origDirRoot),
+                         SourceHandlingAfterCommit::DeleteAndPruneEmptyDirs)) {
             m_categoryCopies.clear();
             return false;
         }
