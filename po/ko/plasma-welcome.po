@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-welcome\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-13 01:01+0000\n"
-"PO-Revision-Date: 2026-09-28 23:37+0200\n"
+"PO-Revision-Date: 2026-11-21 22:17+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
 "Language: ko\n"
@@ -75,11 +75,9 @@ msgid "Display release notes for the current Plasma release."
 msgstr "현재 Plasma 릴리스의 릴리스 노트를 표시합니다."
 
 #: src/main.cpp:77
-#, fuzzy, kde-format
-#| msgid ""
-#| "Display release notes for the current Plasma release, for beta versions."
+#, kde-format
 msgid "Display guidance for a Plasma Safe Mode session."
-msgstr "현재 Plasma 릴리스(베타 버전)의 릴리스 노트를 표시합니다."
+msgstr "Plasma 안전 모드 세션 가이드를 표시합니다."
 
 #: src/main.cpp:78
 #, kde-format
@@ -459,7 +457,7 @@ msgstr "홈페이지 방문"
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of the user's distro"
 msgid "Install %1 now"
-msgstr ""
+msgstr "지금 %1 설치"
 
 #: src/qml/pages/Network.qml:21
 #, kde-format
@@ -1112,15 +1110,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title"
 msgid "This is a Safe Mode Session"
-msgstr ""
+msgstr "현재 안전 모드 세션을 사용 중입니다"
 
 #: src/qml/pages/SafeMode.qml:27
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Plasma 6 Supporters"
+#, kde-format
 msgctxt "@action:button"
 msgid "Help & Support"
-msgstr "Plasma 6 서포터"
+msgstr "도움말과 지원"
 
 #: src/qml/pages/SafeMode.qml:29
 #, kde-kuit-format
@@ -1129,6 +1125,8 @@ msgid ""
 "https://kde.org/support/<nl/><nl/>Find out more information or ask others "
 "for help with KDE software."
 msgstr ""
+"https://kde.org/support/<nl/><nl/>더 많은 정보를 찾아보거나 다른 사람들에게 "
+"KDE 소프트웨어 지원을 위한 도움 요청을 할 수 있습니다."
 
 #: src/qml/pages/SafeMode.qml:33 src/qml/pages/Welcome.qml:28
 #, kde-format
@@ -1151,18 +1149,22 @@ msgid ""
 "your regular Plasma session.<nl/><nl/>Here are some actions you can take to "
 "try fixing your regular Plasma session:"
 msgstr ""
+"KDE Plasma와 앱의 평소 사용하던 설정은 나중을 위해서 안전하게 보존되었지만, "
+"현재 적용되지 않았습니다. 일반 Plasma 세션으로 복귀할 때 해당 설정이 다시 사"
+"용됩니다.<nl/><nl/>다음은 일반 Plasma 세션의 문제를 해결할 때 사용할 수 있는 "
+"방법입니다:"
 
 #: src/qml/pages/SafeMode.qml:79
 #, kde-format
 msgctxt "@title:row"
 msgid "Clear Cache Files"
-msgstr ""
+msgstr "캐시 파일 지우기"
 
 #: src/qml/pages/SafeMode.qml:80
 #, kde-format
 msgctxt "@info subtitle for Open Config Folder"
 msgid "Safe to try; cache files are automatically regenerated"
-msgstr ""
+msgstr "시도해도 안전합니다. 캐시 파일은 자동으로 다시 생성됩니다"
 
 #: src/qml/pages/SafeMode.qml:113
 #, kde-format
@@ -1171,18 +1173,20 @@ msgid ""
 "Manual changes made to KDE Plasma and apps while in Safe Mode will be lost "
 "when you return to your regular Plasma session."
 msgstr ""
+"안전 모드에서 KDE Plasma와 앱에 수동으로 변경한 사항은 일반 Plasma 세션으로 "
+"되돌아갈 때 손실됩니다."
 
 #: src/qml/pages/SafeMode.qml:116 src/qml/pages/safemode/ClearCache.qml:72
 #, kde-format
 msgctxt "@action:button"
 msgid "E&xit Safe Mode…"
-msgstr ""
+msgstr "안전 모드 끝내기(&X)…"
 
 #: src/qml/pages/safemode/ClearCache.qml:21
 #, kde-format
 msgctxt "@title"
 msgid "Clear Cache Files"
-msgstr ""
+msgstr "캐시 파일 지우기"
 
 #: src/qml/pages/safemode/ClearCache.qml:33
 #, kde-kuit-format
@@ -1194,12 +1198,17 @@ msgid ""
 "try, as they will be automatically regenerated when needed.<nl/><nl/>Your "
 "customizations will remain untouched."
 msgstr ""
+"KDE Plasma, 시스템 서비스, 앱에서는 성능 향상을 위해서 캐시 파일을 생성합니"
+"다. 때때로 이 캐시 파일은 오래될 수 있으며 문제를 일으킬 수 있습니다.<nl/"
+"><nl/>문제가 다른 곳에 있을 가능성이 높지만, 캐시 파일은 필요할 때 자동으로 "
+"다시 생성되기 때문에 지우더라도 큰 문제가 발생하지 않을 것입니다.<nl/><nl/>사"
+"용자 정의 설정은 변경되지 않습니다."
 
 #: src/qml/pages/safemode/ClearCache.qml:40
 #, kde-format
 msgctxt "@action:button"
 msgid "&Clear Cache Files"
-msgstr ""
+msgstr "캐시 파일 지우기(&C)"
 
 #: src/qml/pages/safemode/ClearCache.qml:54
 #, kde-kuit-format
@@ -1208,18 +1217,21 @@ msgid ""
 "No cache directory was found at <filename>%1</filename>. Cache files do not "
 "need to be cleared."
 msgstr ""
+"<filename>%1</filename>에서 캐시 디렉터리를 찾을 수 있습니다. 캐시 파일을 지"
+"울 필요가 없습니다."
 
 #: src/qml/pages/safemode/ClearCache.qml:55
 #, kde-format
 msgctxt "@info"
 msgid "The session environment does not specify a cache directory to clear."
-msgstr ""
+msgstr "세션 환경 설정에서 지워야 할 캐시 디렉터리를 지정하지 않았습니다."
 
 #: src/qml/pages/safemode/ClearCache.qml:69
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Cache files have been cleared:<nl/><filename>%1</filename> was deleted."
 msgstr ""
+"캐시 파일을 지웠습니다.<nl/><filename>%1</filename>을(를) 삭제했습니다."
 
 #: src/qml/pages/safemode/ClearCache.qml:86
 #, kde-kuit-format
@@ -1228,20 +1240,20 @@ msgid ""
 "Failed to clear the cache at <filename>%1</filename>:<nl/><message>%2</"
 "message>"
 msgstr ""
+"<filename>%1</filename>에 있는 캐시 파일을 지울 수 없음:<nl/><message>%2</"
+"message>"
 
 #: src/qml/pages/safemode/ClearCache.qml:91
 #, kde-format
 msgctxt "@action:button"
 msgid "&Open Cache Folder"
-msgstr ""
+msgstr "캐시 폴더 열기(&O)"
 
 #: src/qml/pages/safemode/ClearCache.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Retry"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Retry"
-msgstr "다시 시도"
+msgstr "다시 시도(&R)"
 
 #: src/qml/pages/SimpleByDefault.qml:21
 #, kde-format
@@ -1314,13 +1326,7 @@ msgstr ""
 "니다. 앱 아이콘을 드래그하여 순서를 변경할 수 있습니다."
 
 #: src/qml/pages/SimpleByDefault.qml:45
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "This is the “System Tray” widget, which lets you control system functions "
-#| "like changing the volume and connecting to networks. Items will become "
-#| "visible here only when relevant. To see all available items, click the ⌃ "
-#| "arrow next to the clock."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "This is the “System Tray” widget, which lets you control system functions "
@@ -1330,7 +1336,7 @@ msgid ""
 msgstr ""
 "이것은 \"시스템 트레이\" 위젯입니다. 음량 조절, 네트워크 연결 등 시스템 기능"
 "을 제어할 수 있습니다. 항목을 사용해야 할 때에만 표시됩니다. 모든 항목을 표시"
-"하려면 시계 옆에 있는  ⌃ 화살표를 클릭하십시오."
+"하려면 시계 옆에 있는 ^  화살표를 클릭하십시오."
 
 #: src/qml/pages/SimpleByDefault.qml:48
 #, kde-format
