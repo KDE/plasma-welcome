@@ -64,7 +64,7 @@ Welcome.Page {
 
         if (hovered) {
             activeItem = item;
-        } else if (!hovered && activeItem === item) {
+        } else if (!hovered && activeItem === item && !explanatoryHover.hovered) {
             activeItem = null
         }
     }
@@ -96,7 +96,8 @@ Welcome.Page {
             anchors.right: parent.right
             anchors.bottom: mockPanel.top
 
-            HoverHandler { acceptedDevices: root.hoverHandlerAcceptedDevices
+            HoverHandler { id: desktopHover
+                            acceptedDevices: root.hoverHandlerAcceptedDevices
                             onHoveredChanged: root.handleHovered(mock, hovered) }
             TapHandler { onTapped: root.handleTapped(mock) }
         }
@@ -222,6 +223,19 @@ Welcome.Page {
 
             layer.enabled: true
             opacity: (root.activeItem == null || mockPanel.overflowing) ? 0 : 1
+
+            // The explanation covers the mock desktop, and a rich text label takes
+            // hover events, which unhovers the desktop handler under it. Keep the
+            // explanation open while the pointer is on it.
+            HoverHandler {
+                id: explanatoryHover
+                acceptedDevices: root.hoverHandlerAcceptedDevices
+                onHoveredChanged: {
+                    if (!hovered && !desktopHover.hovered && root.activeItem === mock) {
+                        root.activeItem = null;
+                    }
+                }
+            }
             visible: opacity > 0
 
             Behavior on opacity {
