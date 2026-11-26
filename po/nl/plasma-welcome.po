@@ -2,20 +2,21 @@
 # This file is distributed under the same license as the welcome-app package.
 #
 # SPDX-FileCopyrightText: 2022-2026 Freek de Kruijf <freekdekruijf@kde.nl>
+# SPDX-FileCopyrightText: 2026 Alexander Spieksma <a.v.j.spieksma@proton.me>
 msgid ""
 msgstr ""
 "Project-Id-Version: welcome-app\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-13 01:01+0000\n"
-"PO-Revision-Date: 2026-11-06 13:32+0100\n"
-"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-11-25 00:42+0100\n"
+"Last-Translator: Alexander Spieksma <a.v.j.spieksma@proton.me>\n"
+"Language-Team: Dutch <kde-i18n-nl@kde.org>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -31,7 +32,7 @@ msgstr "freekdekruijf@kde.nl"
 #, kde-format
 msgctxt "@info:usagetip"
 msgid "Friendly onboarding wizard for Plasma"
-msgstr "Vriendelijke assistent voor Plasma aan boord"
+msgstr "Vriendelijke kennismakingsassistent voor Plasma"
 
 #: src/main.cpp:49
 #, kde-format
@@ -72,7 +73,7 @@ msgstr "Oliver Beard"
 #: src/main.cpp:76
 #, kde-format
 msgid "Display release notes for the current Plasma release."
-msgstr "Uitgavenotities te tonen voor de huidige uitgave van Plasma."
+msgstr "Toon uitgavenotities voor de huidige uitgave van Plasma."
 
 #: src/main.cpp:77
 #, kde-format
@@ -88,7 +89,7 @@ msgstr "Toon de live-pagina bedoelt voor live-omgevingen van de distributie."
 #, kde-format
 msgid ""
 "Specify comma-delimited list of page(s) (by internal name) to be displayed."
-msgstr "Te tonen komma-gescheiden lijst met pagina('s) (op interne naam)."
+msgstr "Toon de komma-gescheiden lijst van pagina's (op interne naam)."
 
 #: src/public/configModule.cpp:72
 #, kde-format
@@ -114,7 +115,7 @@ msgctxt ""
 "@info:progress %1 is the command being run, and %2 is the human-readable "
 "error text returned by the command"
 msgid "The command <command>%1</command> failed: %2"
-msgstr "Het commando (<command>%1</command>) is mislukt: %2"
+msgstr "Het commando <command>%1</command> is mislukt: %2"
 
 #: src/public/qml/ApplicationIcon.qml:23
 #, kde-format
@@ -141,15 +142,15 @@ msgid ""
 "is an international volunteer community, not a big company; your "
 "contributions make a real difference!"
 msgstr ""
-"Als u Plasma nuttig vindt, overweeg om mee te doen of doneer. KDE is een "
-"internationale gemeenschap van vrijwilligers, geen groot bedrijf; uw "
-"bijdrage maakt echt het verschil!"
+"Als u Plasma nuttig vindt, overweeg dan om mee te doen of te doneren. KDE is "
+"een internationale gemeenschap van vrijwilligers, geen groot bedrijf; uw "
+"bijdrage maakt echt een verschil!"
 
 #: src/qml/ContributionCard.qml:29
 #, kde-format
 msgctxt "@action:button"
 msgid "Make a donation"
-msgstr "Doe een donatie"
+msgstr "Doneren"
 
 #: src/qml/ContributionCard.qml:36
 #, kde-format
@@ -251,7 +252,7 @@ msgstr "Bureaublad 1"
 #, kde-format
 msgctxt "@info:placeholder Shown when there is insufficient width"
 msgid "Expand the window"
-msgstr "Het venster uitbreiden"
+msgstr "Breid het venster uit"
 
 #: src/qml/PageError.qml:22
 #, kde-format
@@ -281,19 +282,19 @@ msgstr "Deze pagina kon niet geladen worden"
 #, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid "This page provided by your distribution could not be loaded"
-msgstr "Deze pagina geleverd door uw distributie kon geladen worden"
+msgstr "Deze pagina geleverd door uw distributie kon niet geladen worden"
 
 #: src/qml/PageError.qml:51
 #, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid "This page provided by Welcome Center could not be loaded"
-msgstr "Deze pagina geleverd door het welkomstcentrum kon geladen worden"
+msgstr "Deze pagina geleverd door Welkomstcentrum kon niet geladen worden"
 
 #: src/qml/pages/Discover.qml:20
 #, kde-format
 msgctxt "@title:window"
 msgid "Find Great Apps"
-msgstr "Zoek naar geweldige toepassingen"
+msgstr "Geweldige toepassingen vinden"
 
 #: src/qml/pages/Discover.qml:21
 #, kde-kuit-format
@@ -306,11 +307,11 @@ msgid ""
 "does it all for you!<nl/><nl/>Click on any of the icons below to give it a "
 "try!"
 msgstr ""
-"Er is geen noodzaak om op het web te zoeken en installatieprogramma's van "
-"toepassingen te downloaden of een pakketbeheerder voor de opdrachtregel te "
-"gebruiken; de toepassingenwinkel van KDE <application>%1</application> doet "
-"dat allemaal voor u!<nl/><nl/>Klik op een van de onderstaande pictogrammen "
-"om het te proberen!"
+"Het is niet nodig om het web af te speuren voor installatieprogramma's van "
+"toepassingen of om een pakketbeheerder voor de opdrachtregel te gebruiken; "
+"de toepassingenwinkel van KDE <application>%1</application> doet dat "
+"allemaal voor u!<nl/><nl/>Klik op een van de onderstaande pictogrammen om "
+"het te proberen!"
 
 #: src/qml/pages/Discover.qml:103
 #, kde-format
@@ -332,22 +333,22 @@ msgid ""
 "to jump right in. Explore its features, install your favorite apps and "
 "games, and get busy doing what makes you you!"
 msgstr ""
-"We hopen dat u Plasma fijn vindt evenveel als wij het fijn vinden om het "
-"voor u te maken! Nu is het tijd om er in te springen. Verken zijn "
-"mogelijkheden, installeer uw favoriete toepassingen en spellen en wees bezig "
-"met te doen wat u u maakt!"
+"We hopen dat u net zo veel van Plasma geniet als wij ervan genoten hebben om "
+"het voor u te maken! Nu is het moment aangebroken om zelf aan de slag te "
+"gaan. Verken de mogelijkheden, installeer uw favoriete toepassingen en "
+"spellen en doe vooral wat bij u past!"
 
 #: src/qml/pages/Enjoy.qml:26
 #, kde-format
 msgctxt "@label:URL"
 msgid "Learn more about the KDE community"
-msgstr "Kom meer te weten over de de KDE-gemeenschap"
+msgstr "Kom meer te weten over de KDE-gemeenschap"
 
 #: src/qml/pages/Enjoy.qml:31
 #, kde-format
 msgctxt "@label:URL"
 msgid "Get help at KDE’s discussion forums"
-msgstr "Krijg hulp op de de discussieforums van KDE"
+msgstr "Krijg hulp op de discussieforums van KDE"
 
 #: src/qml/pages/Enjoy.qml:39
 #, kde-format
@@ -439,9 +440,9 @@ msgid ""
 "close the window to explore the live environment or continue here to find "
 "out about KDE Plasma."
 msgstr ""
-"Op het onderstaande pictogram drukken zal beginnen met installeren van %1. "
-"Als alternatief kunt u het venster sluiten om de live-omgeving te "
-"onderzoeken of hier door te gaan om het nodige uit te vinden over KDE Plasma."
+"Klik op het onderstaande pictogram om %1 te installeren. Als alternatief "
+"kunt u het venster sluiten om de live-omgeving te verkennen of hier doorgaan "
+"om het nodige uit te vinden over KDE Plasma."
 
 #: src/qml/pages/Live.qml:26
 #, kde-kuit-format
@@ -450,8 +451,8 @@ msgid ""
 "You can close the window to explore the live environment or continue here to "
 "find out about KDE Plasma."
 msgstr ""
-"U kunt het venster sluiten om de live-omgeving te onderzoeken of hier door "
-"te gaan om het nodige uit te vinden over KDE Plasma."
+"U kunt het venster sluiten om de live-omgeving te verkennen of hier doorgaan "
+"om het nodige uit te vinden over KDE Plasma."
 
 #: src/qml/pages/Live.qml:32
 #, kde-format
@@ -481,9 +482,9 @@ msgid ""
 "interface>, which lives in the bottom-right corner of the screen."
 msgstr ""
 "U kunt met het internet verbinden en uw netwerkverbindingen beheren met de "
-"<interface>Netwerkapplet</interface>. Om er toegang tot te krijgen, klik op "
+"<interface>Netwerkapplet</interface>. Om er gebruik van te maken klikt u op "
 "het <interface>Netwerken</interface> pictogram in uw <interface>Systeemvak</"
-"interface>, die zich bevindt in de rechtsonder hoek van het scherm."
+"interface>. Die bevindt zich in de rechteronderhoek van het scherm."
 
 #: src/qml/pages/Network.qml:46
 #, kde-format
@@ -499,8 +500,8 @@ msgid ""
 "be installed. Please <link url='%1'>report this omission to %2</link>."
 msgstr ""
 "Om netwerkverbindingen te beheren vereist Plasma dat <icode>plasma-nm</"
-"icode> is geïnstalleerd. Rapporteer <link url='%1'> deze omissie aan %2</"
-"link>."
+"icode> geïnstalleerd is. Wij verzoeken u dit gebrek te <link url='%1'>melden "
+"aan %2</link>."
 
 #: src/qml/pages/Network.qml:213
 #, kde-format
@@ -512,7 +513,7 @@ msgstr "U bent verbonden"
 #, kde-format
 msgctxt "@info:usagetip Shown when connected to the internet"
 msgid "All good to go!"
-msgstr "Alles is goed om te gaan!"
+msgstr "Alles staat klaar voor gebruik!"
 
 #: src/qml/pages/Network.qml:221
 #, kde-format
@@ -520,14 +521,14 @@ msgctxt "@info"
 msgid ""
 "To manually preview the different states of the page, you can use the button."
 msgstr ""
-"Om de verschillende statussen van de pagina handmatig te bekijken, kunt u de "
-"knop gebruiken."
+"Om de verschillende toestanden van de pagina handmatig te bekijken, kunt u "
+"de knop gebruiken."
 
 #: src/qml/pages/Network.qml:226
 #, kde-format
 msgctxt "@action:button"
 msgid "Change state"
-msgstr "Status wijzigen"
+msgstr "Toestand wijzigen"
 
 #: src/qml/pages/PlasmaUpdate.qml:21
 #, kde-format
@@ -544,8 +545,8 @@ msgid ""
 "find so that we can fix them."
 msgstr ""
 "Dank u voor het testen van deze beta uitgave van Plasma — uw terugkoppeling "
-"is fundamenteel om ons te helpen bij het verbeteren! Rapporteer alle bugs "
-"die u vindt zodat we ze kunnen repareren."
+"is fundamenteel om ons te helpen om Plasma te verbeteren! Wij verzoeken u "
+"alle bugs die u vindt te melden zodat we ze kunnen repareren."
 
 #: src/qml/pages/PlasmaUpdate.qml:22
 #, kde-kuit-format
@@ -555,20 +556,20 @@ msgid ""
 "release. We hope you enjoy using Plasma as much as we enjoyed making it!"
 msgstr ""
 "Zij die bijdragen aan KDE hebben de laatste vier maanden hard gewerkt aan "
-"deze uitgave. We hopen dat u geniet van het gebruik van Plasma evenveel als "
-"wij genieten van het maken!"
+"deze uitgave. We hopen dat u net zo veel van Plasma geniet als wij ervan "
+"genoten hebben om het te maken!"
 
 #: src/qml/pages/PlasmaUpdate.qml:29
 #, kde-format
 msgctxt "@label:URL"
 msgid "Report a bug"
-msgstr "Rapporteer een bug"
+msgstr "Een bug melden"
 
 #: src/qml/pages/PlasmaUpdate.qml:153
 #, kde-format
 msgctxt "@info"
 msgid "Download an embedded preview of the release announcement?"
-msgstr "Een ingebedde vooruitblik van de uitgave-aankondiging downloaden?"
+msgstr "Een weergave van de uitgave-aankondiging downloaden?"
 
 #: src/qml/pages/PlasmaUpdate.qml:155
 #, kde-format
@@ -577,7 +578,7 @@ msgid ""
 "The preview has not been automatically downloaded because you are using a "
 "metered network connection."
 msgstr ""
-"De vooruitblik is niet automatisch gedownload omdat u een bemeterde "
+"De weergave is niet automatisch gedownload omdat u een bemeterde "
 "netwerkverbinding gebruikt."
 
 #: src/qml/pages/PlasmaUpdate.qml:157
@@ -585,20 +586,20 @@ msgstr ""
 msgctxt "@info, %1 is an error code"
 msgid "The preview could not be downloaded — a network error occurred (%1)."
 msgstr ""
-"De vooruitblik kon niet gedownload worden — er trad een netwerkfout op (%1)."
+"De weergave kon niet gedownload worden — er trad een netwerkfout op (%1)."
 
 #: src/qml/pages/PlasmaUpdate.qml:159
 #, kde-format
 msgctxt "@info"
 msgid "The preview could not be loaded — a parse error occurred."
 msgstr ""
-"De vooruitblik kon niet geladen worden — er was een fout bij het ontleden."
+"De weergave kon niet geladen worden — er was een fout bij het ontleden."
 
 #: src/qml/pages/PlasmaUpdate.qml:176
 #, kde-format
 msgctxt "@action:button"
 msgid "Download Preview"
-msgstr "Vooruitblik downloaden"
+msgstr "Weergave downloaden"
 
 #: src/qml/pages/PlasmaUpdate.qml:178
 #, kde-format
@@ -622,7 +623,7 @@ msgstr "In browser openen…"
 #, kde-format
 msgctxt "@option:check"
 msgid "Load preview automatically"
-msgstr "Vooruitblik automatisch laden"
+msgstr "Weergave automatisch laden"
 
 #: src/qml/pages/PlasmaUpdate.qml:236
 #, kde-format
@@ -631,8 +632,8 @@ msgid ""
 "The preview will be loaded automatically when this page is shown for future "
 "Plasma updates, except when using a metered network connection."
 msgstr ""
-"De vooruitblik zal automatisch geladen worden wanneer deze pagina wordt "
-"getoond voor toekomstige Plasma updates, behalve wanneer een bemeterde "
+"De weergave zal automatisch geladen worden wanneer deze pagina wordt getoond "
+"voor toekomstige Plasma updates, behalve wanneer een bemeterde "
 "netwerkverbinding wordt gebruikt."
 
 #: src/qml/pages/PlasmaUpdate.qml:422
@@ -657,19 +658,19 @@ msgid ""
 msgstr ""
 "Plasma is een omgeving rijk aan mogelijkheden, ontworpen om uw "
 "productiviteit aan te jagen!<nl/><nl/>Klik op de onderstaande kaarten om een "
-"beetje oppervlakkig te zien wat het voor u kan doen:"
+"indruk te krijgen van wat het voor u kan betekenen:"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:44
 #, kde-format
 msgctxt "@title:row"
 msgid "Keyboard Shortcuts"
-msgstr "Keyboard Shortcuts"
+msgstr "Sneltoetsen"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:45
 #, kde-format
 msgctxt "@info Caption for Get Keyboard Shortcuts button"
 msgid "Activate features from the keyboard"
-msgstr "Mogelijkheden activeren vanaf het toetsenbord"
+msgstr "Functies activeren vanaf het toetsenbord"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:50
 #, kde-format
@@ -681,7 +682,7 @@ msgstr "Overzicht"
 #, kde-format
 msgctxt "@info Caption for Overview button"
 msgid "Your system command center"
-msgstr "Uw centrum voor besturing van het systeem"
+msgstr "Uw besturingscentrum van het systeem"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:56
 #, kde-format
@@ -755,8 +756,8 @@ msgid ""
 "own set of open apps and windows, recent documents, “Favorite” apps, and "
 "desktop widgets."
 msgstr ""
-"Activiteiten kunnen gebruikt worden om op hoog niveau projecten of "
-"werkwijzen te scheiden zodat u zich er op een tegelijk kunt focussen. U kunt "
+"Activiteiten kunnen gebruikt worden om op macroniveau projecten of "
+"werkwijzen te scheiden zodat u zich op één tegelijk kunt focussen. U kunt "
 "een activiteit hebben voor “Thuis”, “School”, “Werk”, enzovoort. Elke "
 "Activiteit heeft toegang tot al uw bestanden maar heeft zijn eigen set van "
 "geopende toepassingen en vensters, recente documenten, “Favoriete” "
@@ -779,7 +780,7 @@ msgid ""
 msgstr ""
 "Om te beginnen, start <interface>Systeeminstellingen</interface> en zoek "
 "naar “Activiteiten”. Op die pagina kunt u meer activiteiten aanmaken. U kunt "
-"daarna er tussen schakelen met de sneltoets<shortcut>%1</shortcut>."
+"daarna tussen ze schakelen met de sneltoets <shortcut>%1</shortcut>."
 
 #: src/qml/pages/powerfulwhenneeded/KDEConnect.qml:17
 #, kde-format
@@ -799,12 +800,12 @@ msgid ""
 "item><item>Copy pictures, videos, and other files from your phone to your "
 "computer, and vice versa</item><item>…And much more!</item></list>"
 msgstr ""
-"KDE Connect laat u uw telefoon op verschillende manieren integreren met uw "
-"computer:<nl/><list><item>Bekijk meldingen van uw telefoon op uw computer</"
+"Met KDE Connect kunt u uw telefoon en computer op verschillende manieren "
+"integreren:<nl/><list><item>Bekijk meldingen van uw telefoon op uw computer</"
 "item><item>Beantwoord SMS-berichten van uw telefoon op uw computer</"
 "item><item>Synchroniseer uw klembordinhoud tussen uw computer en uw "
-"telefoon</item><item>Maak een geluid op uw telefoon wanneer u het niet kunt "
-"vinden</item><item>Kopieer plaatjes, video's en andere bestanden van uw "
+"telefoon</item><item>Maak een geluid op uw telefoon wanneer u hem niet kunt "
+"vinden</item><item>Kopieer afbeeldingen, video's en andere bestanden van uw "
 "telefoon naar uw computer en omgekeerd</item><item>…En nog veel meer!</"
 "item></list>"
 
@@ -816,7 +817,7 @@ msgid ""
 "your phone there."
 msgstr ""
 "Om te starten, klik op de knop <interface>%1</interface>. U kunt uw telefoon "
-"daar paren."
+"daar koppelen."
 
 #: src/qml/pages/powerfulwhenneeded/KDEConnect.qml:50
 #, kde-format
@@ -853,12 +854,12 @@ msgid ""
 "your files and folders, KRunner can launch apps, search the web, convert "
 "between currencies, calculate math problems, and a lot more."
 msgstr ""
-"KRunner is het exceptioneel krachtige en veelzijdige zoeksysteem van Plasma. "
-"Het drijft de zoekfunctionaliteit aan in het menu Toepassingenstarter en het "
-"scherm Overzicht en er is toegang als een alleenstaande zoekbalk met de "
+"KRunner is het bijzonder krachtige en veelzijdige zoeksysteem van Plasma. "
+"Het drijft de zoekfunctionaliteit aan binnen Programmastarter en in "
+"Overzicht en het kan ook gebruikt worden als een losstaande zoekbalk via de "
 "sneltoets <shortcut>%1</shortcut>.<nl/><nl/>Naast het vinden van uw "
 "bestanden en mappen, kan KRunner toepassingen starten, op het web zoeken, "
-"valuta converteren, wiskundige problemen berekenen en heel wat meer."
+"valuta omrekenen, wiskundige vraagstukken berekenen en heel wat meer."
 
 #: src/qml/pages/powerfulwhenneeded/KRunner.qml:58
 #, kde-kuit-format
@@ -868,7 +869,7 @@ msgid ""
 "keyboard shortcut and click on the question mark icon."
 msgstr ""
 "Om meer te weten te komen, open de zoekbalk KRunner met de sneltoets "
-"<shortcut>%1</shortcut> en klik op het pictogram vraagteken."
+"<shortcut>%1</shortcut> en klik op het pictogram van een vraagteken."
 
 #: src/qml/pages/powerfulwhenneeded/KRunner.qml:71
 #, kde-format
@@ -878,7 +879,7 @@ msgctxt ""
 "city that on the other side of the world from likely speakers of the "
 "language."
 msgid "time Shanghai"
-msgstr "time Shanghai"
+msgstr "tijd Shanghai"
 
 #: src/qml/pages/powerfulwhenneeded/KRunner.qml:73
 #, kde-format
@@ -924,7 +925,7 @@ msgstr "Sneltoetsen"
 #, kde-format
 msgctxt "@action:button"
 msgid "Configure Shortcuts…"
-msgstr "Sneltoetsen configureren…"
+msgstr "Sneltoetsen instellen…"
 
 #: src/qml/pages/powerfulwhenneeded/MetaKey.qml:29
 #, kde-kuit-format
@@ -934,9 +935,9 @@ msgid ""
 "that mostly involve the <shortcut>Meta</shortcut> key.<nl/><nl/>On a Mac "
 "keyboard, this is the “Command” key:"
 msgstr ""
-"Bijna alles in Plasma kan gedaan worden met het toetsenbord door sneltoetsen "
-"te gebruiken die bijna altijd de toets <shortcut>Meta</shortcut> bevat.<nl/"
-"><nl/>Op een Mac-toetsenbord is dat de toets “Command”:"
+"Bijna alles in Plasma kan gedaan worden met het toetsenbord door middel van "
+"sneltoetsen die veelal gebruik maken van de <shortcut>Meta</shortcut>-toets."
+"<nl/><nl/>Op een Mac-toetsenbord is dat de toets “Command”:"
 
 #: src/qml/pages/powerfulwhenneeded/MetaKey.qml:30
 #, kde-kuit-format
@@ -948,11 +949,11 @@ msgid ""
 "<shortcut>Alt</shortcut> keys, and contains either a symbol of some kind, or "
 "the word “Super”:"
 msgstr ""
-"Bijna alles in Plasma kan gedaan worden met het toetsenbord door sneltoetsen "
-"te gebruiken die bijna altijd de toets <shortcut>Meta</shortcut> bevat.<nl/"
-"><nl/>Deze toets bevindt zich gewoonlijk tussen de linker toets "
-"<shortcut>Ctrl</shortcut> en toets <shortcut>Alt</shortcut> en bevat ofwel "
-"een soort symbool of het woord “Super”:"
+"Bijna alles in Plasma kan gedaan worden met het toetsenbord door middel van "
+"sneltoetsen die veelal gebruik maken van de <shortcut>Meta</shortcut>-toets."
+"<nl/><nl/>Deze toets bevindt zich gewoonlijk tussen de linker "
+"<shortcut>Ctrl</shortcut>-toets en <shortcut>Alt</shortcut>-toets en bevat "
+"ofwel een of ander symbool of het woord “Super”:"
 
 #: src/qml/pages/powerfulwhenneeded/MetaKey.qml:56
 #, kde-format
@@ -1029,7 +1030,7 @@ msgid ""
 "shortcut>: Show the desktop</item></list>"
 msgstr ""
 "Wat kunt u doen met de <shortcut>Meta</shortcut>-toets? Hier zijn een paar "
-"voorbeelden:<list><item>Druk erop: open het widget Toepassingenstarter</"
+"voorbeelden:<list><item>Druk erop: open het widget Programmastarter</"
 "item><item>Druk op <shortcut>Meta+[pijltjestoets]</shortcut>: Verplaats het "
 "venster naar schermranden of hoeken</item><item>Druk op <shortcut>Meta"
 "+[cijfertoetsen]</shortcut>: Start vastgezette Takenbeheerder toepassingen</"
@@ -1038,10 +1039,10 @@ msgstr ""
 "scherm</item><item>Druk op <shortcut>Meta+Shift+S</shortcut>: Schakel "
 "schermlezer aan/uit</item><item>Druk op <shortcut>Meta+Alt+P</shortcut>: "
 "Verplaats focus van toetsenbord naar paneel</item><item>Druk op "
-"<shortcut>Meta+Esc</shortcut>: Start toepassing Systeemmonitor</"
-"item><item>Druk op <shortcut>Meta+.</shortcut>: Start selectietoepassing van "
-"Emoji</item><item>Druk op <shortcut>Meta+D</shortcut>: Toon het bureaublad</"
-"item></list>"
+"<shortcut>Meta+Esc</shortcut>: Start de toepassing Systeemmonitor</"
+"item><item>Druk op <shortcut>Meta+.</shortcut>: Start het emoji-"
+"selectieprogramma</item><item>Druk op <shortcut>Meta+D</shortcut>: Toon het "
+"bureaublad</item></list>"
 
 #: src/qml/pages/powerfulwhenneeded/Overview.qml:19
 #, kde-format
@@ -1060,10 +1061,10 @@ msgid ""
 "through open windows."
 msgstr ""
 "Overzicht is een overlay over het gehele scherm die al uw open vensters "
-"toont, waarmee u er gemakkelijk toegang toe heeft. Het toont ook uw huidige "
-"Virtuele bureaubladen, waarmee u er meer kunt toevoegen, enige kan "
-"verwijderen en er tussen kan schakelen. Tenslotte biedt het een door KRunner "
-"geleverd zoekveld dat ook open vensters kan filteren."
+"toont, zodat u gemakkelijk tussen ze kunt schakelen. Het toont ook uw "
+"huidige Virtuele bureaubladen en stelt u in staat nieuwe bureaubladen toe te "
+"voegen, ze te verwijderen en tussen ze te schakelen. Tenslotte biedt het een "
+"door KRunner geleverd zoekveld dat ook open vensters kan filteren."
 
 #: src/qml/pages/powerfulwhenneeded/Overview.qml:44
 #, kde-kuit-format
@@ -1075,7 +1076,7 @@ msgid ""
 "a grid."
 msgstr ""
 "U krijgt toegang tot Overzicht met de sneltoets <shortcut>%1</shortcut> of "
-"door uw muis in de linkerbovenhoek van het scherm te verplaatsen. U kunt ook "
+"door uw muis in de linkerbovenhoek van het scherm te plaatsen. U kunt ook "
 "<shortcut>%2</shortcut> voor Grid View (rasterweergave) indrukken, die "
 "virtuele bureaubladen in een raster toont."
 
@@ -1095,12 +1096,12 @@ msgid ""
 "Vaults can live inside folders that are synced to cloud storage services "
 "too, providing extra privacy for that content."
 msgstr ""
-"Plasma Vaults biedt u het aanmaken van versleutelde mappen, genaamd "
-"<interface>Kluizen.</interface> In elke Kluis kunt u veilig uw wachtwoorden, "
-"bestanden, afbeeldingen en documenten opslaan, veilig voor nieuwsgierige "
-"ogen. Kluizen kunnen aanwezig zijn in mappen die ook gesynchroniseerd zijn "
-"in cloud-opslagservices, waarmee extra privacy voor die inhoud wordt "
-"geleverd."
+"Met Plasmakluizen kunt u versleutelde mappen, genaamd <interface>Kluizen</"
+"interface>, aanmaken. In elke Kluis kunt u veilig uw wachtwoorden, "
+"bestanden, afbeeldingen en documenten opslaan, zodat ze buiten het zicht van "
+"pottenkijkers blijven. Kluizen kunnen ook aanwezig zijn in mappen die "
+"gesynchroniseerd worden met cloud-opslagservices, waardoor hun inhoud extra "
+"geheim blijft."
 
 #: src/qml/pages/powerfulwhenneeded/Vaults.qml:97
 #, kde-format
@@ -1162,7 +1163,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About Welcome Center"
-msgstr "Over welkomstcentrum"
+msgstr "Over Welkomstcentrum"
 
 #: src/qml/pages/SafeMode.qml:39 src/qml/pages/Welcome.qml:34
 #, kde-format
@@ -1303,11 +1304,11 @@ msgid ""
 "representation of a typical Plasma Desktop; move the pointer over or click "
 "on something to learn about it!"
 msgstr ""
-"Plasma is ontworpen om direct eenvoudig en bruikbaar te zijn. Dingen zijn "
-"waar u ze verwacht en er is in het algemeen geen noodzaak om iets te "
-"configureren alvorens u zich prettig en productief voelt.<nl/><nl/"
-">Onderstaand is een visuele representatie van een typisch Plasma bureaublad; "
-"verplaats de aanwijzer erover of klik op iets om er meer over te weten!"
+"Plasma is ontworpen om eenvoudig en direct bruikbaar te zijn. Dingen zijn "
+"waar u ze verwacht en er is over het algemeen geen noodzaak om iets te "
+"configureren alvorens u zich prettig en productief voelt.<nl/><nl/>Hieronder "
+"is een visuele representatie van een typisch Plasma bureaublad; plaats de "
+"aanwijzer over iets of klik op iets om er meer over te weten te komen!"
 
 #: src/qml/pages/SimpleByDefault.qml:33
 #, kde-kuit-format
@@ -1319,12 +1320,12 @@ msgid ""
 "appearance of the desktop. You can also choose <interface>Enter Edit Mode</"
 "interface> to add, remove or modify widgets."
 msgstr ""
-"Dit is het “Bureaublad”. Het toont bestanden en mappen die zich in uw map "
-"<filename>Bureaublad</filename> bevinden en widgets kan bevatten. Klik er "
-"rechts op en kies <interface>Bureaublad en achtergrondafbeeldingen…</"
-"interface> om het uiterlijk van het bureaublad te configureren. U kunt ook "
-"<interface>Bewerkingsmodus ingaan</interface> om widgets toe te voegen, te "
-"verwijderen of te wijzigen."
+"Dit is het “Bureaublad”. Het toont bestanden en mappen die zich in de map "
+"<filename>Bureaublad</filename> bevinden. Er kunnen ook widgets op staan. "
+"Klik erop met de rechtermuisknop en kies <interface>Bureaublad en "
+"achtergrond</interface> om het uiterlijk van het bureaublad te configureren. "
+"U kunt ook <interface>Bewerkingsmodus ingaan</interface> kiezen om widgets "
+"toe te voegen, te verwijderen of te wijzigen."
 
 #: src/qml/pages/SimpleByDefault.qml:36
 #, kde-kuit-format
@@ -1334,10 +1335,10 @@ msgid ""
 "choose <interface>Show Panel Configuration</interface> to change how it "
 "behaves, which screen edge it lives on, and to add, remove or modify widgets."
 msgstr ""
-"Dit is een “Paneel” — een container om widgets te bevatten. Klik er rechts "
-"op en kies <interface>Configuratie van paneel tonen</interface> om te "
-"wijzigen hoe het zich gedraagt, op welke schermranden het leeft en om "
-"widgets toe te voegen, te verwijderen of te wijzigen."
+"Dit is een “Paneel” — een container voor widgets. Klik erop met de "
+"rechtermuisknop en kies <interface>Configuratie van paneel tonen</interface> "
+"om te wijzigen hoe het zich gedraagt en aan welke kant van het scherm het "
+"zit en om widgets toe te voegen, te verwijderen of te wijzigen."
 
 #: src/qml/pages/SimpleByDefault.qml:39
 #, kde-format
@@ -1347,9 +1348,9 @@ msgid ""
 "can launch apps, shut down or restart the system, access recent files, and "
 "more. Click on it to get started!"
 msgstr ""
-"Dit is het widget “Starter van toepassingen”, een multipurpose starter. Hier "
-"kunt u toepassingen starten, afsluiten of het systeem herstarten, toegang "
-"krijgen tot recente bestanden en meer. Klik erop om het te starten!"
+"Dit is het widget “Programmastarter”, een multifunctionele starter. Hier "
+"kunt u toepassingen opstarten, het systeem afsluiten of herstarten, recente "
+"bestanden openen en meer. Klik erop om het te starten!"
 
 #: src/qml/pages/SimpleByDefault.qml:42
 #, kde-format
@@ -1358,9 +1359,9 @@ msgid ""
 "This is the “Task Manager” widget, where you can switch between open apps "
 "and also launch new ones. Drag app icons to re-arrange them."
 msgstr ""
-"Dis is het widget “Takenbeheerder”, waar u kunt schakelen tussen open "
-"toepassingen en ook nieuwe toepassingen kan starten. Versleep pictogrammen "
-"van toepassingen om ze opnieuw te ordenen."
+"Dit is het widget “Takenbeheerder”, waar u kunt schakelen tussen geopende "
+"toepassingen en ook nieuwe toepassingen kunt starten. Versleep pictogrammen "
+"van toepassingen om ze te herschikken."
 
 #: src/qml/pages/SimpleByDefault.qml:45
 #, kde-format
@@ -1371,8 +1372,8 @@ msgid ""
 "visible here only when relevant. To see all available items, click the ^ "
 "arrow next to the clock."
 msgstr ""
-"Dit is het widget “Systeemvak”, die u systeemfuncties laat besturen, zoals "
-"het geluidsvolume en verbinden met netwerken. Items zullen hier alleen "
+"Dit is het widget “Systeemvak”, dat u systeemfuncties zoals het "
+"geluidsvolume en netwerkverbindingen laat besturen. Items zullen hier alleen "
 "zichtbaar worden wanneer ze relevant zijn. Om alle beschikbare items te "
 "zien, klik op het pijltje ^ naast de klok."
 
@@ -1386,7 +1387,7 @@ msgid ""
 msgstr ""
 "Dit is het widget “Digitale klok”. Klik erop om een kalender te zien. Het "
 "kan ook geconfigureerd worden om andere tijdzones te tonen en afspraken uit "
-"uw digitale agenda's."
+"uw digitale agenda's te tonen."
 
 #: src/qml/pages/SimpleByDefault.qml:51
 #, kde-format
@@ -1396,7 +1397,7 @@ msgid ""
 "open windows so you can access the desktop. Click on it again to bring them "
 "back."
 msgstr ""
-"Dit is het widget “Gluur op het bureaublad”. Klik erop om tijdelijk alle "
+"Dit is het widget “Naar het bureaublad gluren”. Klik erop om tijdelijk alle "
 "open vensters te verbergen zodat u toegang hebt tot het bureaublad. Klik er "
 "nog een keer op om ze terug te brengen."
 
@@ -1419,8 +1420,9 @@ msgstr ""
 "%1<nl/><nl/>Dit besturingssysteem gebruikt Plasma, een vrije en open-source "
 "bureaubladomgeving gecreëerd door KDE, een internationale "
 "softwaregemeenschap van vrijwilligers. Het is ontworpen om standaard "
-"eenvoudig te zijn voor een gladde ervaring, maar krachtig wanneer nodig om u "
-"te echt helpen dingen gedaan te krijgen. We dat u er van gaat houden!"
+"eenvoudig te zijn voor een zorgeloze ervaring, maar krachtig wanneer nodig "
+"om u echt te helpen dingen gedaan te krijgen. We hopen dat u ervan gaat "
+"houden!"
 
 #: src/qml/pages/Welcome.qml:24
 #, kde-kuit-format
@@ -1432,18 +1434,18 @@ msgid ""
 "a smooth experience, but powerful when needed to help you really get things "
 "done. We hope you love it!"
 msgstr ""
-"Welkom bij het besturingssysteem %1 dat Plasma gebruikt<nl/><nl/>Plasma is "
-"een vrije en open-source bureaubladomgeving gecreëerd door KDE, een "
-"internationale softwaregemeenschap van vrijwilligers. Het is ontworpen om "
-"standaard eenvoudig te zijn voor een gladde ervaring, maar krachtig wanneer "
-"nodig om u te echt helpen dingen gedaan te krijgen. We dat u er van gaat "
-"houden!"
+"Welkom bij het besturingssysteem %1 dat gebruik maakt van KDE Plasma!<nl/"
+"><nl/>Plasma is een vrije en open-source bureaubladomgeving gecreëerd door "
+"KDE, een internationale softwaregemeenschap van vrijwilligers. Het is "
+"ontworpen om standaard eenvoudig te zijn voor een zorgeloze ervaring, maar "
+"krachtig wanneer nodig om u echt te helpen dingen gedaan te krijgen. We "
+"hopen dat u ervan gaat houden!"
 
 #: src/qml/pages/Welcome.qml:57
 #, kde-format
 msgctxt "@action:button"
 msgid "Learn more about the KDE community"
-msgstr "Kom meer te weten over de de KDE-gemeenschap"
+msgstr "Kom meer te weten over de KDE-gemeenschap"
 
 #: src/qml/pages/Welcome.qml:62
 #, kde-format
