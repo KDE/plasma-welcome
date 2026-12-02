@@ -32,6 +32,7 @@ target_sources(plasma-welcome PRIVATE
     plasmacolors.cpp
     safemode.cpp
     safemodebackupcategories.cpp
+    safemodebackupcopy.cpp
     safemodebackuprestore.cpp
     safemodecacheclearer.cpp
 )
@@ -117,6 +118,7 @@ target_link_libraries(plasma-welcome PRIVATE
     KF6::I18nQml
     KF6::JobWidgets
     KF6::KIOGui
+    KF6::KIOWidgets
     KF6::Service
     KF6::WindowSystem
     Plasma::Plasma

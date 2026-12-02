@@ -71,7 +71,6 @@ Kirigami.ScrollablePage {
             Layout.alignment: Qt.AlignHCenter
             enabled: root.hasBackupDir
                      && root.backupRestore.restoreCategories.hasAvailableCategories
-                     && root.backupRestore.restoreCategories.conflictingPaths.length === 0
             icon.name: "edit-reset"
             text: xi18nc("@action:button", "&Restore Customizations")
 
@@ -92,8 +91,8 @@ Kirigami.ScrollablePage {
             visible: root.backupRestore.restoreCategories.conflictingPaths.length > 0
             Layout.fillWidth: true
             text: i18ncp("@info",
-                         "The following restore destination already exists: <ul>%2</ul> Move or delete your customization files to make room for the backed-up version.",
-                         "The following restore destinations already exist: <ul>%2</ul> Move or delete your customization files to make room for the backed-up version.",
+                         "The following restore destination already exists: <ul>%2</ul> You can continue and choose whether to overwrite it.",
+                         "The following restore destinations already exist: <ul>%2</ul> You can continue and choose whether to overwrite them.",
                          root.backupRestore.restoreCategories.conflictingPaths.length,
                          root.backupRestore.restoreCategories.conflictingPaths.map((url) => "<li>" + new URL(url).pathname + "</li>").join()
             )

@@ -7,6 +7,7 @@
 #pragma once
 
 #include "safemodebackupcategories.h"
+#include "safemodebackupcopy.h"
 
 #include <QHash>
 #include <QObject>
@@ -15,6 +16,7 @@
 #include <qqmlintegration.h>
 
 #include <memory>
+#include <vector>
 
 class KJob;
 
@@ -55,12 +57,14 @@ private:
     using Category = SafeModeBackup::Category;
     using CategoryInfo = SafeModeBackup::CategoryInfo;
     using CategoryModel = SafeModeBackup::CategoryModel;
+    using CategoryCopyState = SafeModeBackup::CategoryCopyState;
+    using CategoryCopyOperation = SafeModeBackup::CategoryCopyOperation;
 
     void updateBackupCategoryRoots();
     QList<QUrl> conflictingPathsForCategory(const CategoryInfo &, const QUrl &categoryTargetDir) const;
     void updateConflicts();
-    bool checkValidFilesForCategory(const CategoryInfo &, const QSet<QString> &relativeSourcePaths, const QUrl &sourceDir, const QUrl &targetDir);
-    void startOperation(std::unique_ptr<KJob> job);
+    bool prepareCopy(const CategoryInfo &info, const QSet<QString> &relativeSourcePaths, const QUrl &sourceRoot, const QUrl &targetRoot);
+    bool startCopyOperation(std::vector<CategoryCopyState> copies, CategoryModel *model, CategoryModel *oppositeModel);
 
 private:
     QUrl m_backupDir;
@@ -69,4 +73,6 @@ private:
     CategoryModel *m_restoreCategories = nullptr;
     QHash<Category, QSet<QString>> m_availableBackupSourcePaths;
     QHash<Category, QSet<QString>> m_availableRestoreSourcePaths;
+    std::vector<CategoryCopyState> m_categoryCopies;
+    std::unique_ptr<CategoryCopyOperation> m_copyOperation;
 };

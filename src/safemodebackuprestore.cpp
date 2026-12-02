@@ -6,8 +6,6 @@
 
 #include "safemodebackuprestore.h"
 
-#include <KCompositeJob>
-#include <KIO/CopyJob>
 #include <KIO/MkpathJob>
 #include <KIO/OpenUrlJob>
 #include <KJob>
@@ -37,70 +35,6 @@ QUrl subPathUrl(const QUrl &url, const QString &subdirname)
     QUrl newUrl = url;
     newUrl.setPath(subPath(url.path(), subdirname));
     return newUrl;
-}
-
-class SequentialCompositeJob : public KCompositeJob
-{
-    Q_OBJECT
-
-public:
-    bool addSubjob(KJob *job) override; // original addSubjob() is protected, so we can't use it directly
-    void start() override;
-
-    void setAbortOnError(bool abortOnError);
-
-public Q_SLOTS:
-    void setSubJobError(const KJob *subjob, const QString &customString = QString());
-
-protected Q_SLOTS:
-    void slotResult(KJob *job) override;
-
-private:
-    bool m_abortOnError = true;
-};
-
-bool SequentialCompositeJob::addSubjob(KJob *job)
-{
-    return KCompositeJob::addSubjob(job);
-}
-
-void SequentialCompositeJob::start()
-{
-    if (hasSubjobs()) {
-        subjobs().first()->start();
-    } else {
-        emitResult();
-    }
-}
-
-void SequentialCompositeJob::setAbortOnError(bool shouldAbort)
-{
-    m_abortOnError = shouldAbort;
-}
-
-void SequentialCompositeJob::setSubJobError(const KJob *subjob, const QString &customString)
-{
-    if (error()) {
-        // Store only the first set error.
-        // A subjob can choose to set it first with a custom string, before slotResult() gets to it.
-        return;
-    }
-    setError(subjob->error());
-    setErrorText(customString.isEmpty() ? subjob->errorString() : customString);
-}
-
-void SequentialCompositeJob::slotResult(KJob *job)
-{
-    if (job->error()) {
-        setSubJobError(job);
-
-        if (m_abortOnError) {
-            emitResult();
-            return;
-        }
-    }
-    removeSubjob(job);
-    start(); // a.k.a. continue/finish
 }
 } // anonymous namespace
 
@@ -216,71 +150,23 @@ void SafeModeBackupRestore::updateAvailableCategories()
     updateConflicts();
 }
 
-static void addMoveSubJob(SequentialCompositeJob *compositeJob, const QUrl &source, const QUrl &target)
-{
-    std::unique_ptr<KJob> moveJob(KIO::moveAs(source, target));
-
-    QObject::connect(moveJob.get(), &KJob::result, compositeJob, [compositeJob](KJob *moveJob) {
-        if (moveJob->error()) {
-            compositeJob->setSubJobError(moveJob);
-        }
-    });
-
-    compositeJob->addSubjob(moveJob.release());
-}
-
-static void addMkpathSubJob(SequentialCompositeJob *compositeJob, const QUrl &dir, const QUrl &baseUrl = QUrl())
-{
-    std::unique_ptr<KJob> mkpathJob(KIO::mkpath(dir, baseUrl));
-
-    QObject::connect(mkpathJob.get(), &KJob::result, compositeJob, [compositeJob](KJob *mkpathJob) {
-        if (mkpathJob->error()) {
-            compositeJob->setSubJobError(mkpathJob);
-        }
-    });
-
-    compositeJob->addSubjob(mkpathJob.release());
-}
-
-static std::unique_ptr<KJob> makeCategoryMoveJob(const CategoryInfo &categoryInfo,
-                                                 const QUrl &categorySourceRoot,
-                                                 const QUrl &categoryTargetRoot,
-                                                 const QUrl &baseUrl,
-                                                 const QSet<QString> &relativeSourcePaths)
-{
-    auto compositeJob = std::make_unique<SequentialCompositeJob>();
-
-    if (categoryInfo.isEntireDir()) {
-        addMoveSubJob(compositeJob.get(), categorySourceRoot, categoryTargetRoot);
-    } else {
-        QSet<QString> createdDirs;
-
-        for (const QString &relativePath : relativeSourcePaths) {
-            const QUrl target = subPathUrl(categoryTargetRoot, relativePath);
-
-            if (const QString targetParentDir = QFileInfo(target.toLocalFile()).path(); !createdDirs.contains(targetParentDir)) {
-                addMkpathSubJob(compositeJob.get(), QUrl::fromLocalFile(targetParentDir), baseUrl);
-                createdDirs.insert(targetParentDir);
-            }
-            addMoveSubJob(compositeJob.get(), subPathUrl(categorySourceRoot, relativePath), target);
-        }
-    }
-    return compositeJob;
-}
-
-bool SafeModeBackupRestore::checkValidFilesForCategory(const CategoryInfo &categoryInfo,
-                                                       const QSet<QString> &relativeSourcePaths,
-                                                       const QUrl &sourceDir,
-                                                       const QUrl &targetDir)
+bool SafeModeBackupRestore::prepareCopy(const CategoryInfo &info, const QSet<QString> &relativeSourcePaths, const QUrl &sourceRoot, const QUrl &targetRoot)
 {
     if (relativeSourcePaths.isEmpty()) {
-        qCWarning(WELCOME_LOG) << "Aborting - no source files found in" << sourceDir.toLocalFile();
+        return true;
+    }
+    if (!sourceRoot.isLocalFile() || !targetRoot.isLocalFile()) {
+        qCWarning(WELCOME_LOG) << "Could not prepare customization copy - invalid source or target directory:" << sourceRoot << targetRoot;
         return false;
     }
-    if (const auto conflictingPaths = conflictingPathsForCategory(categoryInfo, targetDir); !conflictingPaths.isEmpty()) {
-        qCWarning(WELCOME_LOG) << "Aborting - target files already exist:" << conflictingPaths;
-        return false;
-    }
+
+    CategoryCopyState copy;
+    copy.category = info.category;
+    copy.isEntireDir = info.isEntireDir();
+    copy.sourceRoot = sourceRoot;
+    copy.targetRoot = targetRoot;
+    copy.relativeSourcePaths = relativeSourcePaths;
+    m_categoryCopies.push_back(std::move(copy));
     return true;
 }
 
@@ -307,37 +193,23 @@ bool SafeModeBackupRestore::moveCustomizationsToBackupDir(KJob *previousJob)
     }
     updateAvailableCategories();
 
-    auto compositeJob = std::make_unique<SequentialCompositeJob>();
-    compositeJob->setAbortOnError(false);
+    m_categoryCopies.clear();
+    m_categoryCopies.reserve(m_categoryInfo.size());
 
     for (const auto &info : m_categoryInfo) {
-        const auto relativeSourcePaths = m_availableBackupSourcePaths.value(info.category);
+        const QSet<QString> &relativeSourcePaths = m_availableBackupSourcePaths.value(info.category);
         if (relativeSourcePaths.isEmpty()) {
             continue;
         }
-        const QUrl sourceDir = QUrl::fromLocalFile(info.origDirRoot);
-        const QString targetDirPath = info.backupCategoryRoot;
-        const QUrl targetDir = QUrl::fromLocalFile(targetDirPath);
-
-        if (!checkValidFilesForCategory(info, relativeSourcePaths, sourceDir, targetDir)) {
+        if (!prepareCopy(info, relativeSourcePaths, QUrl::fromLocalFile(info.origDirRoot), QUrl::fromLocalFile(info.backupCategoryRoot))) {
+            m_categoryCopies.clear();
             return false;
         }
-        std::unique_ptr<KJob> categoryJob = makeCategoryMoveJob(info, sourceDir, targetDir, m_backupDir, relativeSourcePaths);
-
-        QObject::connect(categoryJob.get(), &KJob::result, this, [this, category = info.category](KJob *categoryJob) {
-            if (!categoryJob->error()) {
-                m_backupCategories->setSuccessful(category, true);
-
-                // The moved files now exist in the backup directory, so this category
-                // can be made available for restoring.
-                m_restoreCategories->setAvailable(category, true);
-            }
-        });
-        compositeJob->addSubjob(categoryJob.release());
     }
 
-    startOperation(std::move(compositeJob));
-    return true;
+    std::vector<CategoryCopyState> copies = std::move(m_categoryCopies);
+    m_categoryCopies = {};
+    return startCopyOperation(std::move(copies), m_backupCategories, m_restoreCategories);
 }
 
 bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
@@ -354,45 +226,57 @@ bool SafeModeBackupRestore::restoreCustomizationsFromBackupDir()
     }
     updateAvailableCategories();
 
-    auto compositeJob = std::make_unique<SequentialCompositeJob>();
-    compositeJob->setAbortOnError(false);
+    m_categoryCopies.clear();
+    m_categoryCopies.reserve(m_categoryInfo.size());
 
     for (const auto &info : m_categoryInfo) {
-        const auto relativeSourcePaths = m_availableRestoreSourcePaths.value(info.category);
+        const QSet<QString> &relativeSourcePaths = m_availableRestoreSourcePaths.value(info.category);
         if (relativeSourcePaths.isEmpty()) {
             continue;
         }
-        const QString sourceDirPath = info.backupCategoryRoot;
-        const QUrl sourceDir = QUrl::fromLocalFile(sourceDirPath);
-        const QUrl targetDir = QUrl::fromLocalFile(info.origDirRoot);
-
-        if (!checkValidFilesForCategory(info, relativeSourcePaths, sourceDir, targetDir)) {
+        if (!prepareCopy(info, relativeSourcePaths, QUrl::fromLocalFile(info.backupCategoryRoot), QUrl::fromLocalFile(info.origDirRoot))) {
+            m_categoryCopies.clear();
             return false;
         }
-        std::unique_ptr<KJob> categoryJob = makeCategoryMoveJob(info, sourceDir, targetDir, QUrl(), relativeSourcePaths);
-
-        QObject::connect(categoryJob.get(), &KJob::result, this, [this, category = info.category](KJob *categoryJob) {
-            if (!categoryJob->error()) {
-                m_restoreCategories->setSuccessful(category, true);
-
-                // The restored files now exist in the original directory, so this category
-                // can be made available for backing up again.
-                m_backupCategories->setAvailable(category, true);
-            }
-        });
-        compositeJob->addSubjob(categoryJob.release());
     }
 
-    startOperation(std::move(compositeJob));
-    return true;
+    std::vector<CategoryCopyState> copies = std::move(m_categoryCopies);
+    m_categoryCopies = {};
+    return startCopyOperation(std::move(copies), m_restoreCategories, m_backupCategories);
 }
 
-void SafeModeBackupRestore::startOperation(std::unique_ptr<KJob> job)
+bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> copies, CategoryModel *model, CategoryModel *oppositeModel)
 {
-    QObject::connect(job.get(), &KJob::result, this, &SafeModeBackupRestore::updateAvailableCategories);
+    if (copies.empty()) {
+        qCWarning(WELCOME_LOG) << "No customization categories with source files were selected";
+        return false;
+    }
 
-    job->start();
-    job.release(); // asynchronous, self-deleting KIO jobs
+    m_copyOperation = std::make_unique<CategoryCopyOperation>(std::move(copies));
+    CategoryCopyOperation *operation = m_copyOperation.get();
+
+    QObject::connect(operation, &CategoryCopyOperation::categoryFinished, this, [model, oppositeModel](Category category, bool successful) {
+        model->setSuccessful(category, successful);
+        if (successful) {
+            oppositeModel->setAvailable(category, true);
+        }
+    });
+    QObject::connect(operation, &CategoryCopyOperation::finished, this, [this](bool successful) {
+        qCDebug(WELCOME_LOG) << "CategoryCopyOperation finished, successful:" << successful;
+        if (!successful) {
+            qCWarning(WELCOME_LOG) << "Could not complete customization copy operation";
+        }
+        updateAvailableCategories();
+        m_copyOperation.release()->deleteLater(); // make sure any leftover temp directories get cleaned up right away
+    });
+
+    if (!operation->prepare()) {
+        m_copyOperation.reset();
+        return false;
+    }
+
+    operation->start();
+    return true;
 }
 
 void SafeModeBackupRestore::openBackupDir()
@@ -407,4 +291,3 @@ void SafeModeBackupRestore::openBackupDir()
 }
 
 #include "moc_safemodebackuprestore.cpp"
-#include "safemodebackuprestore.moc" // SequentialCompositeJob
