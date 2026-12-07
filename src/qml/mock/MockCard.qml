@@ -40,11 +40,11 @@ Kirigami.AbstractCard {
     Item {
         id: container
         anchors.fill: parent
-        anchors.margins: root.background.borderWidth
+        anchors.margins: root.background?.border?.width ?? 0
 
         layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
         layer.effect: Kirigami.ShadowedTexture {
-            radius: Kirigami.Units.cornerRadius - root.background.borderWidth
+            radius: Math.max(0, (root.background?.radius ?? Kirigami.Units.cornerRadius) - container.anchors.margins)
         }
 
         clip: true
