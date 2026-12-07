@@ -1,14 +1,14 @@
 # Copyright (C) 2024 This file is copyright:
 # This file is distributed under the same license as the plasma-welcome package.
 # SPDX-FileCopyrightText: 2024 Lasse Liehu <lasse.liehu@iki.fi>
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025, 2026 Tommi Nieminen <translator@legisign.org>
+# SPDX-FileCopyrightText: 2022-2026 Tommi Nieminen <translator@legisign.org>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-welcome\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:10+0000\n"
-"PO-Revision-Date: 2026-10-22 19:29+0300\n"
+"PO-Revision-Date: 2026-11-27 22:49+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.04.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -461,7 +461,7 @@ msgstr "Käy kotisivulla"
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of the user's distro"
 msgid "Install %1 now"
-msgstr ""
+msgstr "Asenna nyt %1"
 
 #: src/qml/pages/Network.qml:21
 #, kde-format
@@ -478,10 +478,10 @@ msgid ""
 "<interface>Networks</interface> icon in your <interface>System Tray</"
 "interface>, which lives in the bottom-right corner of the screen."
 msgstr ""
-"Internetiin voi yhdistää ja verkkoyhteyksiä hallita "
-"<interface>verkkosovelmalla</interface>. Siihen pääsee napsauttamalla "
-"<interface>Verkot</interface>-kuvaketta <interface>ilmoitusalueella</"
-"interface>, joka löytyy näytön alaoikeasta kulmasta."
+"<interface>Verkkosovelmalla</interface> voi yhdistää internetiin ja "
+"hallinnoida verkkoyhteyksiä. Siihen pääsee napsauttamalla näytön oikeasta "
+"alakulmasta löytyvältä <interface>ilmoitusalueelta</interface> "
+"<interface>Verkot</interface>-kuvaketta."
 
 #: src/qml/pages/Network.qml:46
 #, kde-format
@@ -1335,13 +1335,7 @@ msgstr ""
 "välillä ja käynnistää uusia. Kuvakkeita voi järjestää vetämällä."
 
 #: src/qml/pages/SimpleByDefault.qml:45
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "This is the “System Tray” widget, which lets you control system functions "
-#| "like changing the volume and connecting to networks. Items will become "
-#| "visible here only when relevant. To see all available items, click the ⌃ "
-#| "arrow next to the clock."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "This is the “System Tray” widget, which lets you control system functions "
