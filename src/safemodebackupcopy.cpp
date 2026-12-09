@@ -16,8 +16,10 @@
 #include <KLocalizedString>
 
 #include <QDir>
+#include <QDirListing>
 #include <QFileInfo>
 #include <QList>
+#include <QStringList>
 #include <QTemporaryDir>
 
 #include <algorithm> // std::ranges::sort
@@ -149,6 +151,23 @@ bool filesExistInTemporaryDirectory(const QString &path)
     return dir.exists() && !dir.entryInfoList(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot).isEmpty();
 }
 
+QStringList relativeFilesInDirectory(const QString &rootPath)
+{
+    QStringList files;
+    if (rootPath.isEmpty() || !QFileInfo(rootPath).isDir()) {
+        return files;
+    }
+
+    using F = QDirListing::IteratorFlag;
+    const auto flags = F::FilesOnly | F::Recursive | F::IncludeHidden | F::IncludeBrokenSymlinks;
+    for (const QDirListing::DirEntry &entry : QDirListing(rootPath, flags)) {
+        files.append(QDir(rootPath).relativeFilePath(entry.filePath()));
+    }
+
+    files.sort();
+    return files;
+}
+
 void insertParentDirs(const QString &sourceRoot, const QString &relativePath, QSet<QString> &dirs)
 {
     if (sourceRoot.isEmpty()) {
@@ -173,11 +192,21 @@ CategoryCopyOperation::CategoryCopyOperation(std::vector<CategoryCopyState> copi
     : QObject(parent)
     , m_copyStates(std::move(copies))
 {
+    m_summaries.reserve(m_copyStates.size());
+    for (const CategoryCopyState &copy : m_copyStates) {
+        m_summaries.emplace_back();
+        m_summaries.last().category = copy.category;
+    }
 }
 
 CategoryCopyOperation::~CategoryCopyOperation()
 {
     cleanupCopies();
+}
+
+QList<CategoryCopySummary> CategoryCopyOperation::summaries() const
+{
+    return m_summaries;
 }
 
 bool CategoryCopyOperation::prepare()
@@ -293,8 +322,39 @@ void CategoryCopyOperation::startCommitPhase()
         QObject::connect(moveJob, &KJob::infoMessage, compositeJobPtr, &KJob::infoMessage);
         QObject::connect(moveJob, &KJob::result, this, [this, i, category = copy.category](KJob *job) {
             CategoryCopyState &committedCopy = m_copyStates[i];
+            CategoryCopySummary &summary = m_summaries[i];
+
             // If all files were moved out of tempTargetRoot, no files were skipped and we consider the commit successful.
             committedCopy.wasCommitted = !job->error() && !filesExistInTemporaryDirectory(committedCopy.tempTargetRoot.toLocalFile());
+            summary.wasCommitted = committedCopy.wasCommitted;
+
+            // Collect file listings for the log summary.
+            const QStringList remainingFiles = relativeFilesInDirectory(committedCopy.tempTargetRoot.toLocalFile());
+            for (const QString &relativePath : remainingFiles) {
+                summary.notMovedRelativePaths.append(relativePath);
+            }
+
+            if (!committedCopy.isEntireDir) {
+                QSet<QString> remainingPaths;
+                for (const QString &relativePath : remainingFiles) {
+                    remainingPaths.insert(relativePath);
+                }
+
+                const auto hasRemainingChild = [&remainingPaths](const QString &relativePath) {
+                    return std::ranges::any_of(remainingPaths, [childPrefix = relativePath + '/'](const QString &remainingPath) {
+                        return remainingPath.startsWith(childPrefix);
+                    });
+                };
+
+                for (const QString &relativePath : committedCopy.relativeSourcePaths) {
+                    if (!remainingPaths.contains(relativePath) && !hasRemainingChild(relativePath)) {
+                        summary.movedRelativePaths.append(relativePath);
+                    }
+                }
+            }
+
+            summary.movedRelativePaths.sort();
+            summary.notMovedRelativePaths.sort();
 
             if (!committedCopy.wasCommitted) {
                 qCWarning(WELCOME_LOG) << "Could not fully commit temporary target directory:" << committedCopy.tempTargetRootParentPath;

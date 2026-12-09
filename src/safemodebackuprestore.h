@@ -70,6 +70,7 @@ private:
     using Operation = SafeModeBackup::Operation;
     using CategoryCopyState = SafeModeBackup::CategoryCopyState;
     using CategoryCopyOperation = SafeModeBackup::CategoryCopyOperation;
+    using CategoryCopySummary = SafeModeBackup::CategoryCopySummary;
     using SourceHandlingAfterCommit = SafeModeBackup::SourceHandlingAfterCommit;
 
     void updateBackupCategoryRoots();
@@ -93,9 +94,11 @@ private:
         Warning,
         Error,
         CosmeticSpacing,
+        DetailedReport,
     };
     void userLog(MessageType, const QString &msg);
     void resetUserLog(const QString &filepath = QString());
+    void appendCopySummaryToLog(const QList<CategoryCopySummary> &summaries, Operation operation);
 
     void activateDirWatches();
     void suspendDirWatches();

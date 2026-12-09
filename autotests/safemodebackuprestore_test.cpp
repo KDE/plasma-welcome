@@ -102,6 +102,7 @@ private Q_SLOTS:
     void cleanup();
 
     void backupMovesFileAndEntireDirectory();
+    void backupLogListsFilePaths();
     void rejectOperationWhileOperating();
     void emptyOperationDoesNotReportSuccess();
     void detectsFileConflicts();
@@ -227,6 +228,32 @@ void SafeModeBackupRestoreTest::backupMovesFileAndEntireDirectory()
     QVERIFY(QFile::exists(m_backupRoot->filePath(QStringLiteral("state/state-file"))));
     QVERIFY(!QDir(stateDir()).exists());
     QVERIFY(operatingSpy.count() >= 2);
+}
+
+void SafeModeBackupRestoreTest::backupLogListsFilePaths()
+{
+    QVERIFY(writeFile(configDir() + QStringLiteral("/kdeglobals")));
+    QVERIFY(writeFile(stateDir() + QStringLiteral("/state-file")));
+
+    createBackupRestoreObject();
+    selectGroups(m_backupRestoreObject->backupCategories(), {QStringLiteral("config-plasma"), QStringLiteral("state")});
+
+    QVERIFY(m_backupRestoreObject->moveCustomizationsToBackupDir());
+    QTRY_VERIFY_WITH_TIMEOUT(!m_backupRestoreObject->isOperating(), 1000);
+
+    const QStringList logFiles = QDir(m_backupRoot->path()).entryList(QStringList{QStringLiteral("*Customizations Backup Log.txt")}, QDir::Files);
+    QCOMPARE(logFiles.size(), 1);
+
+    QFile logFile(m_backupRoot->filePath(logFiles.first()));
+    QVERIFY(logFile.open(QIODevice::ReadOnly));
+
+    const QString log = QString::fromUtf8(logFile.readAll());
+    QVERIFY(log.contains(QStringLiteral("File details:")));
+    QVERIFY(log.contains(QStringLiteral("Source:")));
+    QVERIFY(log.contains(QStringLiteral("Target:")));
+    QVERIFY(log.contains(QStringLiteral("Backed up:"))); // file-level move, here: config-plasma
+    QVERIFY(log.contains(QStringLiteral("./kdeglobals")));
+    QVERIFY(log.contains(QStringLiteral("Backed up."))); // entire-dir move, here: state
 }
 
 void SafeModeBackupRestoreTest::rejectOperationWhileOperating()

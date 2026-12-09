@@ -11,6 +11,7 @@
 #include <QObject>
 #include <QSet>
 #include <QString>
+#include <QStringList>
 #include <QUrl>
 
 #include <vector>
@@ -36,6 +37,14 @@ struct CategoryCopyState {
     SourceHandlingAfterCommit sourceHandling = SourceHandlingAfterCommit::Delete;
 };
 
+// Collected during the copy for later logging.
+struct CategoryCopySummary {
+    Category category = -1;
+    bool wasCommitted = false;
+    QStringList movedRelativePaths;
+    QStringList notMovedRelativePaths;
+};
+
 // Single-use copy/move execution handler.
 // Copies each category into a temporary directory tree, moves (commits) that tree to the target,
 // and optionally deletes the original source paths after all commits have finished.
@@ -50,6 +59,8 @@ public:
     bool prepare();
     void start();
 
+    QList<CategoryCopySummary> summaries() const;
+
 Q_SIGNALS:
     void categoryFinished(Category category, bool successful);
     void categoryError(Category category, const QString &errorString);
@@ -63,6 +74,7 @@ private:
     void cleanupCopies();
 
     std::vector<CategoryCopyState> m_copyStates;
+    QList<CategoryCopySummary> m_summaries;
     bool m_allSuccessful = true;
 };
 

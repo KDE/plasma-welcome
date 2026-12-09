@@ -405,25 +405,17 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
 
             const auto *info = categoryInfoFor(category);
             const QString categoryTitle = info ? info->logTitle : "<error>"_L1;
-            const QString categoryBackupRoot = info ? info->backupCategoryRoot : "<error>"_L1;
 
             switch (operation) {
             case Operation::Backup:
                 userLog(MessageType::Progress,
-                        i18nc("@info:status successful backup/restore log - %1 is a backup category, %2 is a folder path",
-                              "%1: Successfully reset and backed up into `%2`",
-                              categoryTitle,
-                              categoryBackupRoot));
+                        i18nc("@info:status successful backup/restore log - %1 is a backup category", "%1: Successfully reset and backed up.", categoryTitle));
                 break;
             case Operation::Restore:
                 userLog(MessageType::Progress,
-                        i18nc("@info:status successful backup/restore log - %1 is a backup category, %2 is a folder path",
-                              "%1: Successfully restored from `%2`",
-                              categoryTitle,
-                              categoryBackupRoot));
+                        i18nc("@info:status successful backup/restore log - %1 is a backup category", "%1: Successfully restored.", categoryTitle));
                 break;
             }
-            userLog(MessageType::CosmeticSpacing, ""_L1);
         }
     });
     QObject::connect(copyOperation, &CategoryCopyOperation::categoryError, this, [this](Category category, const QString &errorString) {
@@ -432,11 +424,13 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
         userLog(MessageType::Error,
                 i18nc("@info:status backup/restore log error - %1 is a backup category, %2 is the error message", "%1: %2", categoryTitle, errorString));
     });
-    QObject::connect(copyOperation, &CategoryCopyOperation::finished, this, [this, operation, model](bool successful) {
+    QObject::connect(copyOperation, &CategoryCopyOperation::finished, this, [this, operation, model, copyOperation](bool successful) {
         qCDebug(WELCOME_LOG) << "CategoryCopyOperation finished, successful:" << successful;
 
         // Any category that still has an Operating result didn't report back. Reset it to NotAttempted.
         model->resetCategoryResultsOf({Result::Operating});
+
+        userLog(MessageType::CosmeticSpacing, ""_L1);
 
         const bool isBackup = operation == Operation::Backup;
         if (successful) {
@@ -449,6 +443,8 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
                     isBackup ? i18nc("@info:status backup log", "Errors encountered while backing up customizations, see above.")
                              : i18nc("@info:status restore log", "Errors encountered while restoring customizations, see above."));
         }
+
+        appendCopySummaryToLog(copyOperation->summaries(), operation);
 
         activateDirWatches();
         setOperating(false);
@@ -469,6 +465,66 @@ bool SafeModeBackupRestore::startCopyOperation(std::vector<CategoryCopyState> co
 
     copyOperation->start();
     return true;
+}
+
+void SafeModeBackupRestore::appendCopySummaryToLog(const QList<CategoryCopySummary> &summaries, Operation operation)
+{
+    if (summaries.isEmpty()) {
+        return;
+    }
+
+    const bool isBackup = operation == Operation::Backup;
+    const QString notMovedLabel = isBackup ? i18nc("@info:status backup log", "Not backed up:") : i18nc("@info:status restore log", "Not restored:");
+    const QString movedLabel = isBackup ? i18nc("@info:status backup log", "Backed up:") : i18nc("@info:status restore log", "Restored:");
+    const QString notMovedEntireDirStatus = isBackup ? i18nc("@info:status backup log", "Not backed up.") : i18nc("@info:status restore log", "Not restored.");
+    const QString movedEntireDirStatus =
+        isBackup ? i18nc("@info:status backup log", "Backed up whole directory.") : i18nc("@info:status restore log", "Restored whole directory.");
+
+    userLog(MessageType::CosmeticSpacing, ""_L1);
+    userLog(MessageType::DetailedReport, i18nc("@info:status backup/restore log", "File details:"));
+
+    const auto logRelativePaths = [this](const QString &label, const QStringList &relativePaths, const QString &iconEmoji) {
+        userLog(MessageType::DetailedReport, u"  "_s + label);
+        for (const QString &path : relativePaths) {
+            userLog(MessageType::DetailedReport, u"    %1 ./%2"_s.arg(iconEmoji, path));
+        }
+    };
+    const auto logSummary = [&, this](const CategoryCopySummary &summary) {
+        const auto *info = categoryInfoFor(summary.category);
+        if (!info) {
+            return;
+        }
+        const QString sourceRoot = isBackup ? info->origDirRoot : info->backupCategoryRoot;
+        const QString targetRoot = isBackup ? info->backupCategoryRoot : info->origDirRoot;
+
+        userLog(MessageType::CosmeticSpacing, ""_L1);
+        userLog(MessageType::DetailedReport, info->logTitle);
+        userLog(MessageType::DetailedReport, u"  "_s + i18nc("@info:status backup/restore log - %1 is a folder path", "Source: `%1`", sourceRoot));
+        userLog(MessageType::DetailedReport, u"  "_s + i18nc("@info:status backup/restore log - %1 is a folder path", "Target: `%1`", targetRoot));
+
+        if (!summary.notMovedRelativePaths.isEmpty()) {
+            logRelativePaths(notMovedLabel, summary.notMovedRelativePaths, u"🗙"_s);
+        }
+        if (!summary.movedRelativePaths.isEmpty()) {
+            logRelativePaths(movedLabel, summary.movedRelativePaths, u"✓"_s);
+        }
+        if (summary.notMovedRelativePaths.isEmpty() && summary.movedRelativePaths.isEmpty()) {
+            userLog(MessageType::DetailedReport,
+                    u"  %1 %2"_s.arg(summary.wasCommitted ? u"✓"_s : u"🗙"_s, summary.wasCommitted ? movedEntireDirStatus : notMovedEntireDirStatus));
+        }
+    };
+
+    // Log categories that were not fully committed first, those are most actionable.
+    for (const CategoryCopySummary &summary : summaries) {
+        if (!summary.wasCommitted) {
+            logSummary(summary);
+        }
+    }
+    for (const CategoryCopySummary &summary : summaries) {
+        if (summary.wasCommitted) {
+            logSummary(summary);
+        }
+    }
 }
 
 const CategoryInfo *SafeModeBackupRestore::categoryInfoFor(Category category) const
