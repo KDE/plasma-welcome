@@ -101,7 +101,8 @@ CategoryTree makeCategoryTree(const QString &homeDir);
 class CategoryModel : public QAbstractListModel
 {
     Q_OBJECT
-    QML_ANONYMOUS
+    QML_ELEMENT
+    QML_UNCREATABLE("access via SafeMode.backupRestore instead")
 
     Q_PROPERTY(bool hasSelectedCategories READ hasSelectedCategories NOTIFY hasSelectedCategoriesChanged FINAL)
     Q_PROPERTY(bool hasSuccessfulCategories READ hasSuccessfulCategories NOTIFY hasSuccessfulCategoriesChanged FINAL)

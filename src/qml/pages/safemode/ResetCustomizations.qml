@@ -119,6 +119,12 @@ Kirigami.ScrollablePage {
         onAccepted: root.backupRestore.backupDir = selectedFolder
     }
 
+    ConflictPathsDialog {
+        id: conflictPathsDialog
+        categoryModel: root.backupRestore.backupCategories
+        backupRestore: root.backupRestore
+    }
+
     footer: ColumnLayout {
         spacing: 0
 
@@ -126,19 +132,24 @@ Kirigami.ScrollablePage {
             visible: root.backupRestore.backupCategories.conflictingPaths.length > 0
             Layout.fillWidth: true
             text: i18ncp("@info",
-                         "The following backup destination already exists: <ul>%2</ul> You can continue and choose whether to overwrite it.",
-                         "The following backup destinations already exist: <ul>%2</ul> You can continue and choose whether to overwrite them.",
-                         root.backupRestore.backupCategories.conflictingPaths.length,
-                         root.backupRestore.backupCategories.conflictingPaths.map((url) => "<li>" + new URL(url).pathname + "</li>").join()
-            )
+                         "One backup destination already exists. You can continue and choose whether to overwrite it.",
+                         "%1 backup destinations already exist. You can continue and choose whether to overwrite them.",
+                         root.backupRestore.backupCategories.conflictingPaths.length)
             position: Kirigami.InlineMessage.Position.Footer
             type: Kirigami.MessageType.Warning
-            actions: Kirigami.Action {
-                text: xi18nc("@action:button", "Check &Again")
-                icon.name: "view-refresh-symbolic"
-                enabled: !root.backupRestore.isOperating
-                onTriggered: root.backupRestore.updateAvailableCategories()
-            }
+            actions: [
+                Kirigami.Action {
+                    text: xi18nc("@action:button", "Show &Details…")
+                    icon.name: "view-list-details-symbolic"
+                    onTriggered: conflictPathsDialog.open()
+                },
+                Kirigami.Action {
+                    text: xi18nc("@action:button", "Check &Again")
+                    icon.name: "view-refresh-symbolic"
+                    enabled: !root.backupRestore.isOperating
+                    onTriggered: root.backupRestore.updateAvailableCategories()
+                }
+            ]
         }
 
         Kirigami.InlineMessage {
