@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: plasma-welcome\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:10+0000\n"
-"PO-Revision-Date: 2026-11-04 16:18+0200\n"
+"PO-Revision-Date: 2026-12-11 02:09+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: lt\n"
@@ -77,11 +77,9 @@ msgid "Display release notes for the current Plasma release."
 msgstr "Rodyti dabartinės Plasma versijos laidos informaciją."
 
 #: src/main.cpp:77
-#, fuzzy, kde-format
-#| msgid ""
-#| "Display release notes for the current Plasma release, for beta versions."
+#, kde-format
 msgid "Display guidance for a Plasma Safe Mode session."
-msgstr "Rodyti dabartinės Plasma versijos, Beta versijų laidos informaciją."
+msgstr "Rodyti patarimus, susijusius su Plasma saugios veiksenos seansu."
 
 #: src/main.cpp:78
 #, kde-format
@@ -1148,15 +1146,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title"
 msgid "This is a Safe Mode Session"
-msgstr ""
+msgstr "Tai yra saugios veiksenos seansas"
 
 #: src/qml/pages/SafeMode.qml:27
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Plasma 6 Supporters"
+#, kde-format
 msgctxt "@action:button"
 msgid "Help & Support"
-msgstr "Plasma 6 rėmėjai"
+msgstr "Pagalba ir palaikymas"
 
 #: src/qml/pages/SafeMode.qml:29
 #, kde-kuit-format
@@ -1165,6 +1161,8 @@ msgid ""
 "https://kde.org/support/<nl/><nl/>Find out more information or ask others "
 "for help with KDE software."
 msgstr ""
+"https://kde.org/support/<nl/><nl/>Sužinokite daugiau arba paprašykite kitų "
+"pagalbos besinaudojant KDE programine įranga."
 
 #: src/qml/pages/SafeMode.qml:33 src/qml/pages/Welcome.qml:28
 #, kde-format
@@ -1187,18 +1185,23 @@ msgid ""
 "your regular Plasma session.<nl/><nl/>Here are some actions you can take to "
 "try fixing your regular Plasma session:"
 msgstr ""
+"Jūsų įprastos KDE Plasma ir programų nuostatos saugiai išsaugotos vėlesniam "
+"laikui, bet šiuo metu nėra naudojamos. Jos vėl bus naudojamos, kai sugrįšite "
+"į įprastą Plasma seansą.<nl/><nl/>Štai keli veiksmai, kuriuos galite "
+"atlikti, kad pamėgintumėte pataisyti įprastą Plasma seansą:"
 
 #: src/qml/pages/SafeMode.qml:79
 #, kde-format
 msgctxt "@title:row"
 msgid "Clear Cache Files"
-msgstr ""
+msgstr "Išvalyti podėlio failus"
 
 #: src/qml/pages/SafeMode.qml:80
 #, kde-format
 msgctxt "@info subtitle for Open Config Folder"
 msgid "Safe to try; cache files are automatically regenerated"
 msgstr ""
+"Saugu išbandyti; podėlio failai yra automatiškai sugeneruojami iš naujo"
 
 #: src/qml/pages/SafeMode.qml:113
 #, kde-format
@@ -1207,18 +1210,20 @@ msgid ""
 "Manual changes made to KDE Plasma and apps while in Safe Mode will be lost "
 "when you return to your regular Plasma session."
 msgstr ""
+"Visi saugioje veiksenoje rankiniu būdu KDE Plasma aplinkai ir programoms "
+"atlikti pakeitimai bus prarasti, kai sugrįšite į įprastą Plasma seansą."
 
 #: src/qml/pages/SafeMode.qml:116 src/qml/pages/safemode/ClearCache.qml:72
 #, kde-format
 msgctxt "@action:button"
 msgid "E&xit Safe Mode…"
-msgstr ""
+msgstr "Iš&jungti saugią veikseną…"
 
 #: src/qml/pages/safemode/ClearCache.qml:21
 #, kde-format
 msgctxt "@title"
 msgid "Clear Cache Files"
-msgstr ""
+msgstr "Išvalyti podėlio failus"
 
 #: src/qml/pages/safemode/ClearCache.qml:33
 #, kde-kuit-format
@@ -1230,12 +1235,17 @@ msgid ""
 "try, as they will be automatically regenerated when needed.<nl/><nl/>Your "
 "customizations will remain untouched."
 msgstr ""
+"KDE Plasma, sistemos tarnybos ir programos sukuria podėlio failus, kad "
+"padėtų padidinti našumą. Kartais, tie failai pasensta ir gali kelti "
+"problemas.<nl/><nl/>Dažnu atveju problema slypi kitur, bet podėlio išvalymas "
+"nepakenkia, nes tie failai, prireikus, bus automatiškai sugeneruoti iš naujo."
+"<nl/><nl/>Jūsų tinkinimai nebus paveikti."
 
 #: src/qml/pages/safemode/ClearCache.qml:40
 #, kde-format
 msgctxt "@action:button"
 msgid "&Clear Cache Files"
-msgstr ""
+msgstr "&Išvalyti podėlio failus"
 
 #: src/qml/pages/safemode/ClearCache.qml:54
 #, kde-kuit-format
@@ -1244,18 +1254,20 @@ msgid ""
 "No cache directory was found at <filename>%1</filename>. Cache files do not "
 "need to be cleared."
 msgstr ""
+"Nerastas joks podėlio katalogas ties <filename>%1</filename>. Nėra reikalo "
+"išvalyti podėlio failus."
 
 #: src/qml/pages/safemode/ClearCache.qml:55
 #, kde-format
 msgctxt "@info"
 msgid "The session environment does not specify a cache directory to clear."
-msgstr ""
+msgstr "Seanso aplinka nenurodo podėlio katalogo, kurį galima būtų išvalyti."
 
 #: src/qml/pages/safemode/ClearCache.qml:69
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Cache files have been cleared:<nl/><filename>%1</filename> was deleted."
-msgstr ""
+msgstr "Podėlio failai išvalyti:<nl/><filename>%1</filename> buvo ištrintas."
 
 #: src/qml/pages/safemode/ClearCache.qml:86
 #, kde-kuit-format
@@ -1264,20 +1276,20 @@ msgid ""
 "Failed to clear the cache at <filename>%1</filename>:<nl/><message>%2</"
 "message>"
 msgstr ""
+"Nepavyko išvalyti podėlio ties <filename>%1</filename>:<nl/><message>%2</"
+"message>"
 
 #: src/qml/pages/safemode/ClearCache.qml:91
 #, kde-format
 msgctxt "@action:button"
 msgid "&Open Cache Folder"
-msgstr ""
+msgstr "A&tverti podėlio aplanką"
 
 #: src/qml/pages/safemode/ClearCache.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Retry"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Retry"
-msgstr "Bandyti dar kartą"
+msgstr "Bandyti da&r kartą"
 
 #: src/qml/pages/SimpleByDefault.qml:21
 #, kde-format
