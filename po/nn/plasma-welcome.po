@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: plasma-welcome\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:10+0000\n"
-"PO-Revision-Date: 2026-11-12 21:47+0100\n"
+"PO-Revision-Date: 2026-12-15 20:05+0100\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
 "Language: nn\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 27.03.70\n"
 "X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
 "X-Text-Markup: kde4\n"
@@ -1257,12 +1257,10 @@ msgid "&Open Cache Folder"
 msgstr ""
 
 #: src/qml/pages/safemode/ClearCache.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Retry"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Retry"
-msgstr "Prøv på nytt"
+msgstr "&Prøv på nytt"
 
 #: src/qml/pages/SimpleByDefault.qml:21
 #, kde-format
@@ -1339,13 +1337,7 @@ msgstr ""
 "eller starta nye. Dra ikona for å byta plassering."
 
 #: src/qml/pages/SimpleByDefault.qml:45
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "This is the “System Tray” widget, which lets you control system functions "
-#| "like changing the volume and connecting to networks. Items will become "
-#| "visible here only when relevant. To see all available items, click the ⌃ "
-#| "arrow next to the clock."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "This is the “System Tray” widget, which lets you control system functions "
@@ -1355,7 +1347,7 @@ msgid ""
 msgstr ""
 "Dette er <i>systemtrauet</i>, som lèt deg styra system­funksjonar. Du kan for "
 "eksempel endra lydstyrken eller kopla til nettverk. Oppføringar her vert "
-"berre viste når dei er relevante. Trykk eventuelt på ⌃-pila ved sida av "
+"berre viste når dei er relevante. Trykk eventuelt på ^-pila ved sida av "
 "klokka for å sjå alle oppføringane."
 
 #: src/qml/pages/SimpleByDefault.qml:48
