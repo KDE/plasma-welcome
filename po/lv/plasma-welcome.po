@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the plasma-welcome package.
 #
 # SPDX-FileCopyrightText: 2024-2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma-welcome\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 01:10+0000\n"
-"PO-Revision-Date: 2026-10-15 13:32+0300\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:41+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -32,7 +33,7 @@ msgstr "toms.trasuns@posteo.net"
 #, kde-format
 msgctxt "@info:usagetip"
 msgid "Friendly onboarding wizard for Plasma"
-msgstr "Draudzīgs vednis ievadam „Plasma“"
+msgstr "Draudzīgs „Plasma“ ievada vednis"
 
 #: src/main.cpp:49
 #, kde-format
@@ -44,7 +45,7 @@ msgstr "Uzņemšanas centrs"
 #, kde-format
 msgctxt "@info copyright string"
 msgid "© 2021–2024, KDE Community"
-msgstr "© 2021—2024, KDE kopiena"
+msgstr "© 2021–2024, KDE kopiena"
 
 #: src/main.cpp:60
 #, kde-format
@@ -76,22 +77,24 @@ msgid "Display release notes for the current Plasma release."
 msgstr "Parādīt šī „Plasma“ laidiena piezīmes."
 
 #: src/main.cpp:77
-#, fuzzy, kde-format
-#| msgid ""
-#| "Display release notes for the current Plasma release, for beta versions."
+#, kde-format
 msgid "Display guidance for a Plasma Safe Mode session."
-msgstr "Parādīt šī „Plasma“ laidiena piezīmes, beta versijām"
+msgstr "Parādīt norādījumus „Plasma“ drošā režīma sesijai."
 
 #: src/main.cpp:78
 #, kde-format
 msgid "Display the live page intended for distro live environments."
-msgstr "Parādīt gaistošo laidienu lapu distributīvu gaistošajām vidēm."
+msgstr ""
+"Parādīt tiešsaistes vides lapu, kas paredzēta distributīvu tiešsaistes "
+"(live) vidēm."
 
 #: src/main.cpp:84
 #, kde-format
 msgid ""
 "Specify comma-delimited list of page(s) (by internal name) to be displayed."
-msgstr "Norādiet parādāmās(o) lapas(u) sarakstu, kas atdalīts ar komatu."
+msgstr ""
+"Norādiet ar komatu atdalītu parādāmo lapu sarakstu (pēc iekšējiem "
+"nosaukumiem)."
 
 #: src/public/configModule.cpp:72
 #, kde-format
@@ -123,12 +126,12 @@ msgstr "Komanda <command>%1</command> neizdevās: %2"
 #, kde-format
 msgctxt "@action:button"
 msgid "Launch %1 now"
-msgstr "Palaist „%1“"
+msgstr "Palaist „%1“ tagad"
 
 #: src/public/qml/KCMPage.qml:81
 #, kde-format
 msgid "This settings module could not be loaded"
-msgstr "Šo iestatījumu moduli nevar ielādēt"
+msgstr "Šo iestatījumu moduli neizdevās ielādēt"
 
 #: src/public/utils.cpp:103
 #, kde-format
@@ -144,9 +147,9 @@ msgid ""
 "is an international volunteer community, not a big company; your "
 "contributions make a real difference!"
 msgstr ""
-"Ja Jums patīk „Plasma“, apsveriet iesaistīties vai ziedot. KDE nav liels "
-"uzņēmums, bet ir starptautiska brīvprātīgo kopiena, tāpēc Jūsu ieguvums tiek "
-"augstu novērtēts!"
+"Ja „Plasma“ jums šķiet noderīga, apsveriet iespēju iesaistīties vai ziedot. "
+"KDE nav liels uzņēmums, bet starptautiska brīvprātīgo kopiena; jūsu "
+"ieguldījums patiešām ko maina!"
 
 #: src/qml/ContributionCard.qml:29
 #, kde-format
@@ -158,7 +161,7 @@ msgstr "Ziedot"
 #, kde-format
 msgctxt "@action:button"
 msgid "Get involved"
-msgstr "Iesaisties"
+msgstr "Iesaistīties"
 
 #: src/qml/footers/FooterDefault.qml:22
 #, kde-format
@@ -225,13 +228,13 @@ msgstr "Darbs"
 #, kde-format
 msgctxt "@info:status An example last used message for a Plasma activity"
 msgid "Currently being used"
-msgstr "Šobrīd izmantotais"
+msgstr "Pašlaik tiek izmantota"
 
 #: src/qml/mock/MockActivities.qml:170
 #, kde-format
 msgctxt "@info:status An example last used message for a Plasma activity"
 msgid "Used 3 hours ago"
-msgstr "Izmantots pirms trim stundām"
+msgstr "Izmantota pirms 3 stundām"
 
 #: src/qml/mock/MockActivities.qml:188
 #, kde-format
@@ -254,7 +257,7 @@ msgstr "1. darbvirsma"
 #, kde-format
 msgctxt "@info:placeholder Shown when there is insufficient width"
 msgid "Expand the window"
-msgstr "Izvērst logu"
+msgstr "Paplašiniet logu"
 
 #: src/qml/PageError.qml:22
 #, kde-format
@@ -272,31 +275,31 @@ msgstr "Ziņot par kļūdu…"
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy Details"
-msgstr "Kopēt informāciju"
+msgstr "Kopēt sīkāku informāciju"
 
 #: src/qml/PageError.qml:46
 #, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid "This page could not be loaded"
-msgstr "Šo lapu neizdodas ielādēt"
+msgstr "Šo lapu neizdevās ielādēt"
 
 #: src/qml/PageError.qml:49
 #, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid "This page provided by your distribution could not be loaded"
-msgstr "Neizdodas ielādēt šo lapu, ko nodrošina operētājsistēmas izplatītājs"
+msgstr "Neizdevās ielādēt šo lapu, ko nodrošina jūsu distributīvs"
 
 #: src/qml/PageError.qml:51
 #, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid "This page provided by Welcome Center could not be loaded"
-msgstr "Neizdodas ielādēt šo lapu, ko nodrošina Uzņemšanas centrs"
+msgstr "Neizdevās ielādēt šo lapu, ko nodrošina Uzņemšanas centrs"
 
 #: src/qml/pages/Discover.qml:20
 #, kde-format
 msgctxt "@title:window"
 msgid "Find Great Apps"
-msgstr "Atrodiet lieliskas programmas"
+msgstr "Atrodiet lieliskas lietotnes"
 
 #: src/qml/pages/Discover.qml:21
 #, kde-kuit-format
@@ -309,16 +312,16 @@ msgid ""
 "does it all for you!<nl/><nl/>Click on any of the icons below to give it a "
 "try!"
 msgstr ""
-"Izmantojot „Plasma“, jums nevajag iet internetā un meklēt programmas vai tās "
-"instalēt caru komandrindu, jo pa rokai ir KDE programmatūras pārvaldības "
-"programma „<application>%1</application>“, kas visu izdarīs jūsu vietā!<nl/"
-"><nl/>Klikšķiniet uz pogas zemāk, lai to izmēģinātu!"
+"Nav jāmeklē tīmeklī lietotņu instalētāji vai jāizmanto komandrindas pakotņu "
+"pārvaldnieks — KDE lietotņu veikals <application>%1</application> visu "
+"izdarīs jūsu vietā!<nl/><nl/>Noklikšķiniet uz jebkuras ikonas zemāk, lai to "
+"izmēģinātu!"
 
 #: src/qml/pages/Discover.qml:103
 #, kde-format
 msgctxt "@action:button %1 is the name of an app"
 msgid "Show %1 in Discover"
-msgstr "Parādīt „%1“ programmā „Discover“"
+msgstr "Parādīt „%1“ lietotnē „Discover“"
 
 #: src/qml/pages/Enjoy.qml:20
 #, kde-format
@@ -334,9 +337,9 @@ msgid ""
 "to jump right in. Explore its features, install your favorite apps and "
 "games, and get busy doing what makes you you!"
 msgstr ""
-"Ceram, ka Jums patīk „Plasma“ tikpat, cik mums patīk to veidot! Tagad ir "
-"laiks sākt ar to strādāt. Izpētiet iespējas, instalējiet iecienītākās "
-"programmas un spēles un aizraujieties darīt to, kas Jums patīk!"
+"Ceram, ka „Plasma“ jums patiks tikpat ļoti, cik mums patika to jums veidot! "
+"Tagad laiks ķerties klāt. Izpētiet tās iespējas, instalējiet iecienītās "
+"lietotnes un spēles un nododieties tam, kas jūs dara par jums!"
 
 #: src/qml/pages/Enjoy.qml:26
 #, kde-format
@@ -380,19 +383,19 @@ msgstr "Kārtot: %1"
 #, kde-format
 msgctxt "@action:inmenu An order to sort a list"
 msgid "Random"
-msgstr "pēc nejaušības principa"
+msgstr "Nejauši"
 
 #: src/qml/pages/enjoy/Supporters.qml:56
 #, kde-format
 msgctxt "@action:inmenu An order to sort a list"
 msgid "Last Name"
-msgstr "pēc uzvārda"
+msgstr "Uzvārds"
 
 #: src/qml/pages/enjoy/Supporters.qml:67
 #, kde-format
 msgctxt "@action:inmenu An order to sort a list"
 msgid "First Name"
-msgstr "pēc vārda"
+msgstr "Vārds"
 
 #: src/qml/pages/enjoy/Supporters.qml:78
 #, kde-format
@@ -400,19 +403,19 @@ msgctxt ""
 "@action:inmenu An order to sort a list, referring to the date a user has "
 "first made a donation"
 msgid "Contribution Date"
-msgstr "pēc piedalīšanās datuma"
+msgstr "Ieguldījuma datums"
 
 #: src/qml/pages/enjoy/Supporters.qml:91
 #, kde-format
 msgctxt "@action:inmenu An option to sort a list in reverse order"
 msgid "Reverse"
-msgstr "Apgriezt"
+msgstr "Apgrieztā secībā"
 
 #: src/qml/pages/Feedback.qml:16
 #, kde-format
 msgctxt "@title: window"
 msgid "Share Anonymous Usage Information"
-msgstr "Dalieties ar anonimizētu lietošanas informāciju"
+msgstr "Kopīgot anonīmu lietošanas informāciju"
 
 #: src/qml/pages/Feedback.qml:17
 #, kde-format
@@ -421,15 +424,15 @@ msgid ""
 "Our developers will use this anonymous data to improve KDE software. You can "
 "choose how much to share in System Settings, and here too."
 msgstr ""
-"Mūsu izstrādātāji izmantos šos anonimizētos datus, lai uzlabotu KDE "
-"programmatūru. Te un arī sistēmas iestatījumos varat izvēlēties, cik daudz "
-"informācijas sniegt."
+"Mūsu izstrādātāji izmantos šos anonīmos datus, lai uzlabotu KDE "
+"programmatūru. Varat izvēlēties, cik daudz kopīgot, gan sistēmas "
+"iestatījumos, gan šeit."
 
 #: src/qml/pages/Live.qml:21
 #, kde-format
 msgctxt "@title:window %1 is the name of the user's distro"
 msgid "Welcome to %1!"
-msgstr "Laipni lūgti operētājsistēmā „%1“!"
+msgstr "Laipni lūgti „%1“!"
 
 #: src/qml/pages/Live.qml:24
 #, kde-kuit-format
@@ -439,9 +442,9 @@ msgid ""
 "close the window to explore the live environment or continue here to find "
 "out about KDE Plasma."
 msgstr ""
-"Zemāk esošās ikonas nospiešana uzsāks „%1“ instalācijas procesu. Tāpat varat "
-"arī aizvērt šo logu un izpētīt gaistošo vidi vai apskatīt šo lapu un uzzināt "
-"vairāk par „KDE Plasma“."
+"Noklikšķinot uz ikonas zemāk, tiks sākta „%1“ instalēšana. Varat arī aizvērt "
+"logu, lai izpētītu tiešsaistes (live) vidi, vai turpināt šeit, lai uzzinātu "
+"par „KDE Plasma“."
 
 #: src/qml/pages/Live.qml:26
 #, kde-kuit-format
@@ -450,8 +453,8 @@ msgid ""
 "You can close the window to explore the live environment or continue here to "
 "find out about KDE Plasma."
 msgstr ""
-"Varat aizvērt šo logu, lai izpētītu gaistošo vidi, vai turpiniet uzzināt "
-"vairāk par „KDE Plasma“."
+"Varat aizvērt logu, lai izpētītu tiešsaistes (live) vidi, vai turpināt šeit, "
+"lai uzzinātu par „KDE Plasma“."
 
 #: src/qml/pages/Live.qml:32
 #, kde-format
@@ -463,7 +466,7 @@ msgstr "Apmeklēt mājaslapu"
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of the user's distro"
 msgid "Install %1 now"
-msgstr "Ieinstalēt „%1“"
+msgstr "Instalēt „%1“ tagad"
 
 #: src/qml/pages/Network.qml:21
 #, kde-format
@@ -480,10 +483,10 @@ msgid ""
 "<interface>Networks</interface> icon in your <interface>System Tray</"
 "interface>, which lives in the bottom-right corner of the screen."
 msgstr ""
-"Pieslēgties internetam vai pārvaldīt savu tīkla savienojumu varat "
-"<interface>Tīklu sīklietotnē</interface>. Lai to atvērtu, spiediet uz "
+"Pieslēgties internetam un pārvaldīt tīkla savienojumus varat ar "
+"<interface>Tīklu sīklietotni</interface>. Lai tai piekļūtu, noklikšķiniet uz "
 "<interface>Tīklu</interface> ikonas <interface>sistēmas ikonu joslā</"
-"interface>, kas parasti ir redzama ekrāna apakšējā labajā stūrī."
+"interface>, kas atrodas ekrāna apakšējā labajā stūrī."
 
 #: src/qml/pages/Network.qml:46
 #, kde-format
@@ -498,15 +501,15 @@ msgid ""
 "To manage network connections, Plasma requires <icode>plasma-nm</icode> to "
 "be installed. Please <link url='%1'>report this omission to %2</link>."
 msgstr ""
-"Lai pārvaldītu tīkla savienojumus, „Plasma“ nepieciešams instalēt "
-"<icode>plasma-nm</icode>. Par šīs pakotnes iztrūkumu ziņojiet <link url='%1'>"
-"%2</link>."
+"Lai pārvaldītu tīkla savienojumus, „Plasma“ ir jābūt instalētam "
+"<icode>plasma-nm</icode>. Lūdzu, <link url='%1'>ziņojiet par šo trūkumu %2</"
+"link>."
 
 #: src/qml/pages/Network.qml:213
 #, kde-format
 msgctxt "@info:placeholder Shown when connected to the internet"
 msgid "You’re connected"
-msgstr "Sistēma ir savienojusies"
+msgstr "Savienojums izveidots"
 
 #: src/qml/pages/Network.qml:214
 #, kde-format
@@ -531,7 +534,7 @@ msgstr "Mainīt stāvokli"
 #, kde-format
 msgctxt "@title:window"
 msgid "Plasma has been updated to %1"
-msgstr "„Plasma“ darbvirsma ir atjaunināta uz %1"
+msgstr "„Plasma“ ir atjaunināta uz %1"
 
 #: src/qml/pages/PlasmaUpdate.qml:22
 #, kde-kuit-format
@@ -541,9 +544,9 @@ msgid ""
 "fundamental to helping us improve it! Please report any and all bugs you "
 "find so that we can fix them."
 msgstr ""
-"Pateicamies par „Plasma“ beta laidiena testēšanu. Jūsu atsauksmes ir milzīga "
-"palīdzība darbvirsmas uzlabošanā! Lūdzam ziņot par jebkādām kļūdām, kuras "
-"pamanāt, lai varam tās novērst."
+"Paldies, ka testējat šo „Plasma“ beta laidienu — jūsu atsauksmes ir ļoti "
+"svarīgas, lai mēs to varētu uzlabot! Lūdzu, ziņojiet par visām atrastajām "
+"kļūdām, lai mēs tās varētu novērst."
 
 #: src/qml/pages/PlasmaUpdate.qml:22
 #, kde-kuit-format
@@ -566,7 +569,7 @@ msgstr "Ziņot par kļūdu"
 #, kde-format
 msgctxt "@info"
 msgid "Download an embedded preview of the release announcement?"
-msgstr "Vai lejupielādēt iegultu relīzes paziņojuma priekšskatījumu?"
+msgstr "Vai lejupielādēt laidiena paziņojuma iegultu priekšskatījumu?"
 
 #: src/qml/pages/PlasmaUpdate.qml:155
 #, kde-format
@@ -575,8 +578,8 @@ msgid ""
 "The preview has not been automatically downloaded because you are using a "
 "metered network connection."
 msgstr ""
-"Priekšskatījums nav automātiski lejupielādēts, jo izmantojat interneta "
-"savienojumu ar datu limitu."
+"Priekšskatījums netika automātiski lejupielādēts, jo izmantojat uzskaitītu "
+"tīkla savienojumu."
 
 #: src/qml/pages/PlasmaUpdate.qml:157
 #, kde-format
@@ -606,13 +609,13 @@ msgstr "Lejupielādēt tik un tā"
 #, kde-format
 msgctxt "@action:button"
 msgid "Retry"
-msgstr "Atkārtot"
+msgstr "Mēģināt vēlreiz"
 
 #: src/qml/pages/PlasmaUpdate.qml:182
 #, kde-format
 msgctxt "@action:button"
 msgid "Open in Browser…"
-msgstr "Atvērt pārlūkprogrammā…"
+msgstr "Atvērt pārlūkā…"
 
 #: src/qml/pages/PlasmaUpdate.qml:228
 #, kde-format
@@ -627,14 +630,15 @@ msgid ""
 "The preview will be loaded automatically when this page is shown for future "
 "Plasma updates, except when using a metered network connection."
 msgstr ""
-"Turpmākajiem „Plasma“ atjauninājumiem šo lapu sistēma ielādēs automātiski, "
-"izņemot gadījumus, ja izmantojat interneta savienojumu ar datu limitu."
+"Priekšskatījums tiks ielādēts automātiski, kad šī lapa tiks parādīta "
+"turpmākajos „Plasma“ atjauninājumos, izņemot gadījumus, kad izmantojat "
+"uzskaitītu tīkla savienojumu."
 
 #: src/qml/pages/PlasmaUpdate.qml:422
 #, kde-format
 msgctxt "@info"
 msgid "<b>Click to read the announcement</b>"
-msgstr "<b>Klikšķiniet, lai lasītu paziņojumu</b>"
+msgstr "<b>Noklikšķiniet, lai lasītu paziņojumu</b>"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:17
 #, kde-format
@@ -650,8 +654,9 @@ msgid ""
 "productivity!<nl/><nl/>Click the cards below to see just a smattering of "
 "what it can do for you:"
 msgstr ""
-"„Plasma“ ir iespējām bagāta vide, kas ļauj strādāt produktīvi!<nl/><nl/"
-">Klikšķiniet uz kartiņām, lai redzētu daļu no tā, ko „Plasma“ var piedāvāt:"
+"„Plasma“ ir iespējām bagāta vide, kas radīta, lai stipri celtu jūsu "
+"produktivitāti!<nl/><nl/>Noklikšķiniet uz kartiņām zemāk, lai redzētu tikai "
+"nelielu daļu no tā, ko tā var jūsu labā izdarīt:"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:44
 #, kde-format
@@ -663,7 +668,7 @@ msgstr "Tastatūras saīsnes"
 #, kde-format
 msgctxt "@info Caption for Get Keyboard Shortcuts button"
 msgid "Activate features from the keyboard"
-msgstr "Aktivizē funkcijas, izmantojot tastatūru"
+msgstr "Aktivizējiet iespējas ar tastatūru"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:50
 #, kde-format
@@ -681,7 +686,7 @@ msgstr "Jūsu sistēmas vadības centrs"
 #, kde-format
 msgctxt "@title:row"
 msgid "KRunner"
-msgstr "„KRunner“"
+msgstr "KRunner"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:57
 #, kde-format
@@ -693,7 +698,7 @@ msgstr "Meklējiet jebko"
 #, kde-format
 msgctxt "@title:row Name of the 'KDE Connect' feature"
 msgid "KDE Connect"
-msgstr "„KDE Connect“"
+msgstr "KDE Connect"
 
 #: src/qml/pages/PowerfulWhenNeeded.qml:63
 #, kde-format
@@ -749,11 +754,11 @@ msgid ""
 "own set of open apps and windows, recent documents, “Favorite” apps, and "
 "desktop widgets."
 msgstr ""
-"Aktivitātes varat izmantot, lai atdalītu augsta līmeņa projektus vai "
-"darbplūsmas un katru uzdevumu veiktu atsevišķi. Varat izveidot tādas "
-"aktivitātes kā „Mājas“, „Skola“, „Darbs“ un tā tālāk. Katra Aktivitāte var "
-"piekļūt visām datnēm, bet satur savas atvērtās programmas un logus, nesenos "
-"dokumentus, iecienītākās programmas un darbvirsmas logdaļas."
+"Aktivitātes var izmantot, lai nošķirtu augsta līmeņa projektus vai "
+"darbplūsmas un varētu vienlaikus koncentrēties uz vienu. Varat izveidot "
+"aktivitāti „Mājas“, „Skola“, „Darbs“ utt. Katrai aktivitātei ir piekļuve "
+"visām jūsu datnēm, bet tai ir savs atvērto lietotņu un logu kopums, nesenie "
+"dokumenti, „Izlases“ lietotnes un darbvirsmas logrīki."
 
 #: src/qml/pages/powerfulwhenneeded/Activities.qml:28
 #: src/qml/pages/powerfulwhenneeded/KRunner.qml:29
@@ -770,16 +775,15 @@ msgid ""
 "“Activities”. On that page, you can create more Activities. You can then "
 "switch between them using the <shortcut>%1</shortcut> keyboard shortcut."
 msgstr ""
-"Lai sāktu, atveriet <interface>Sistēmas iestatījumus</interface> un "
-"meklējiet „Aktivitātes“. Šajā lapā varēsiet izveidot papildu aktivitātes. "
-"Pēc to izveidošanas varēsiet starp tām pārslēgties, lietojot <shortcut>%1</"
-"shortcut> tastatūras saīsni."
+"Lai sāktu, palaidiet <interface>Sistēmas iestatījumus</interface> un "
+"meklējiet „Aktivitātes“. Šajā lapā varat izveidot vairāk aktivitāšu. Pēc tam "
+"starp tām varat pārslēgties ar tastatūras saīsni <shortcut>%1</shortcut>."
 
 #: src/qml/pages/powerfulwhenneeded/KDEConnect.qml:17
 #, kde-format
 msgctxt "@info:window"
 msgid "KDE Connect"
-msgstr "KDE Connect"
+msgstr "„KDE Connect“"
 
 #: src/qml/pages/powerfulwhenneeded/KDEConnect.qml:21
 #, kde-kuit-format
@@ -793,13 +797,12 @@ msgid ""
 "item><item>Copy pictures, videos, and other files from your phone to your "
 "computer, and vice versa</item><item>…And much more!</item></list>"
 msgstr ""
-"„KDE Connect“ ļauj Jums dažādos veidos datorā integrēt savu tālruni:<nl/"
-"><list><item>Skatieties telefona paziņojumus savā datorā</"
-"item><item>Atbildiet uz ziņām tālrunī no sava datora</"
-"item><item>Sinhronizējiet starpliktuves saturus starp tālruni un datoru</"
-"item><item>Lieciet tālrunim zvanīt, lai to vieglāk atrastu</"
-"item><item>Kopējiet attēlus, video un citas datnes no tālruņa uz datoru un "
-"otrādi</item><item>...un daudz ko citu!</item></list>"
+"„KDE Connect“ ļauj dažādos veidos integrēt tālruni ar datoru:<nl/"
+"><list><item>skatiet tālruņa paziņojumus datorā;</item><item>atbildiet uz "
+"tālruņa īsziņām no datora;</item><item>sinhronizējiet starpliktuves saturu "
+"starp datoru un tālruni;</item><item>lieciet tālrunim skanēt, kad tas ir "
+"nolikts nezināmā vietā;</item><item>kopējiet attēlus, video un citas datnes "
+"no tālruņa uz datoru un otrādi;</item><item>…un daudz kas cits!</item></list>"
 
 #: src/qml/pages/powerfulwhenneeded/KDEConnect.qml:35
 #, kde-kuit-format
@@ -808,7 +811,7 @@ msgid ""
 "To get started, click the <interface>%1</interface> button. You can pair "
 "your phone there."
 msgstr ""
-"Lai sāktu, spiediet uz <interface>%1</interface> pogas. No turienes varēsiet "
+"Lai sāktu, noklikšķiniet uz pogas <interface>%1</interface>. Tur varat "
 "sapārot savu tālruni."
 
 #: src/qml/pages/powerfulwhenneeded/KDEConnect.qml:50
@@ -821,7 +824,7 @@ msgstr "Atvērt „%1“"
 #, kde-format
 msgctxt "@info"
 msgid "KDE Connect is not installed."
-msgstr "„KDE Connect“ nav instalēts"
+msgstr "„KDE Connect“ nav instalēts."
 
 #: src/qml/pages/powerfulwhenneeded/KDEConnect.qml:67
 #, kde-format
@@ -833,7 +836,7 @@ msgstr "Instalēt „KDE Connect“…"
 #, kde-format
 msgctxt "@info:window"
 msgid "KRunner"
-msgstr "KRunner"
+msgstr "„KRunner“"
 
 #: src/qml/pages/powerfulwhenneeded/KRunner.qml:23
 #, kde-kuit-format
@@ -846,12 +849,12 @@ msgid ""
 "your files and folders, KRunner can launch apps, search the web, convert "
 "between currencies, calculate math problems, and a lot more."
 msgstr ""
-"„KRunner“ ir īpaši jaudīga un daudzpusīga „Plasma“ meklēšanas sistēma. Tā ir "
-"pamatā meklēšanas funkcijai programmu palaidējā un pārskata ekrānā, kā arī "
-"tai var piekļūt no atsevišķas meklēšanas joslas, lietojot <shortcut>%1</"
-"shortcut> tastatūras saīsni .<nl/><nl/>Papildus datņu un mapju meklēšanai "
-"„KRunner“ var palaist programmas, meklēt internetā, veikt konvertāciju starp "
-"valūtām, rēķināt un daudz ko citu."
+"„KRunner“ ir „Plasma“ īpaši jaudīgā un daudzpusīgā meklēšanas sistēma. Tā "
+"nodrošina meklēšanu lietotņu palaidēja izvēlnē un pārskata ekrānā, un tai "
+"var piekļūt kā atsevišķai meklēšanas joslai ar tastatūras saīsni <shortcut>"
+"%1</shortcut>.<nl/><nl/>Papildus datņu un mapju atrašanai „KRunner“ var "
+"palaist lietotnes, meklēt tīmeklī, konvertēt valūtas, risināt matemātikas "
+"uzdevumus un daudz ko citu."
 
 #: src/qml/pages/powerfulwhenneeded/KRunner.qml:58
 #, kde-kuit-format
@@ -860,8 +863,8 @@ msgid ""
 "To learn more, open the KRunner search bar using the <shortcut>%1</shortcut> "
 "keyboard shortcut and click on the question mark icon."
 msgstr ""
-"Lai uzzinātu vairāk, atveriet „KRunner“ meklēšanas joslu, lietojot <shortcut>"
-"%1</shortcut> tastatūras saīsni, un spiediet uz jautājuma zīmes."
+"Lai uzzinātu vairāk, atveriet „KRunner“ meklēšanas joslu ar tastatūras "
+"saīsni <shortcut>%1</shortcut> un noklikšķiniet uz jautājuma zīmes ikonas."
 
 #: src/qml/pages/powerfulwhenneeded/KRunner.qml:71
 #, kde-format
@@ -927,9 +930,9 @@ msgid ""
 "that mostly involve the <shortcut>Meta</shortcut> key.<nl/><nl/>On a Mac "
 "keyboard, this is the “Command” key:"
 msgstr ""
-"„Plasma“ darbvirsma ļauj izdarīt gandrīz visu, lietojot tikai saīsnes, kas "
-"visbiežāk iekļauj <shortcut>Meta</shortcut> taustiņu.<nl/><nl/>„Macintosh“ "
-"tastatūrās tas ir „Command“ taustiņš:"
+"Gandrīz visu „Plasma“ var izdarīt ar tastatūru, izmantojot saīsnes, kurās "
+"lielākoties ir iesaistīts taustiņš <shortcut>Meta</shortcut>.<nl/><nl/>„Mac“ "
+"tastatūrā tas ir taustiņš „Command“:"
 
 #: src/qml/pages/powerfulwhenneeded/MetaKey.qml:30
 #, kde-kuit-format
@@ -941,11 +944,11 @@ msgid ""
 "<shortcut>Alt</shortcut> keys, and contains either a symbol of some kind, or "
 "the word “Super”:"
 msgstr ""
-"„Plasma“ darbvirsmā gandrīz jebkuru darbību varat veikt ar tastatūru, "
-"izmantojot saīsnes, kas visbiežāk lieto <shortcut>Meta</shortcut> taustiņu."
-"<nl/><nl/>Šis taustiņš visbiežāk atrodas starp kreiso <shortcut>Ctrl</"
-"shortcut> un <shortcut>Alt</shortcut> taustiņu un uz tā parasti ir kāds "
-"simbols vai vārds „Super“:"
+"Gandrīz visu „Plasma“ var izdarīt ar tastatūru, izmantojot saīsnes, kurās "
+"lielākoties ir iesaistīts taustiņš <shortcut>Meta</shortcut>.<nl/><nl/>Šis "
+"taustiņš parasti atrodas starp kreiso <shortcut>Ctrl</shortcut> un "
+"<shortcut>Alt</shortcut> taustiņu, un uz tā ir kāds simbols vai vārds "
+"„Super“:"
 
 #: src/qml/pages/powerfulwhenneeded/MetaKey.qml:56
 #, kde-format
@@ -1021,20 +1024,20 @@ msgid ""
 "</shortcut>: Launch Emoji Selector app</item><item>Press <shortcut>Meta+D</"
 "shortcut>: Show the desktop</item></list>"
 msgstr ""
-"Ko iespējams panākt ar <shortcut>Meta</shortcut> taustiņu? Sniegsim dažus "
-"piemērus:<list><item>nospiediet to: atveras programmu palaidējs</"
-"item><item>nospiediet <shortcut>Meta+[bultiņu taustiņu]</shortcut>: flīzē "
-"logu kādā ekrāna daļā vai stūrī</item><item>nospiediet <shortcut>Meta"
-"+[ciparu taustiņu]</shortcut>: palaiž attiecīgo uzdevumu pārvaldniekam "
-"piesprausto programmu</item><item>nospiediet <shortcut>Meta+R</shortcut>: "
-"uzsāk ekrāna ierakstīšanu</item><item>nospiediet <shortcut>Meta+L</"
-"shortcut>: bloķē ierīces ekrānu</item><item>nospiediet <shortcut>Meta+Shift"
-"+S</shortcut>: ieslēdz/izslēdz ekrāna lasītāju</item><item>nospiediet "
-"<shortcut>Meta+Alt+P</shortcut>: pārvieto tastatūras fokusu uz paneli</"
-"item><item>nospiediet <shortcut>Meta+Esc</shortcut>: palaiž „Sistēmas "
-"pārraugu“</item><item>nospiediet <shortcut>Meta+.</shortcut>: palaiž "
-"„Emocijzīmju pārlūkotāju“</item><item>nospiediet <shortcut>Meta+D</"
-"shortcut>: parāda darbvirsmu</item></list>"
+"Ko var izdarīt ar taustiņu <shortcut>Meta</shortcut>? Daži piemēri:"
+"<list><item>nospiediet to: atver lietotņu palaidēja logrīku;</"
+"item><item>nospiediet <shortcut>Meta+[bultiņu taustiņi]</shortcut>: izklāj "
+"logu pie ekrāna malām vai stūriem;</item><item>nospiediet <shortcut>Meta"
+"+[ciparu taustiņi]</shortcut>: palaiž uzdevumu pārvaldniekā piespraustās "
+"lietotnes;</item><item>nospiediet <shortcut>Meta+R</shortcut>: sāk ekrāna "
+"ierakstīšanu;</item><item>nospiediet <shortcut>Meta+L</shortcut>: bloķē "
+"ekrānu;</item><item>nospiediet <shortcut>Meta+Shift+S</shortcut>: ieslēdz/"
+"izslēdz ekrāna lasītāju;</item><item>nospiediet <shortcut>Meta+Alt+P</"
+"shortcut>: pārvieto tastatūras fokusu uz paneli;</item><item>nospiediet "
+"<shortcut>Meta+Esc</shortcut>: palaiž lietotni „Sistēmas pārraugs“;</"
+"item><item>nospiediet <shortcut>Meta+.</shortcut>: palaiž lietotni "
+"„Emocijzīmju atlasītājs“;</item><item>nospiediet <shortcut>Meta+D</"
+"shortcut>: parāda darbvirsmu.</item></list>"
 
 #: src/qml/pages/powerfulwhenneeded/Overview.qml:19
 #, kde-format
@@ -1052,11 +1055,11 @@ msgid ""
 "Finally, it offers a KRunner-powered search field that can also filter "
 "through open windows."
 msgstr ""
-"Pārskats ir pilnekrāna logs, kurā parādās visi atvērtie logi, sniedzot "
-"vieglu piekļuvi tiem. Tāpat tas parāda pašreizējo virtuālo darbvirsmu, ļauj "
-"pievienot papildu darbvirsmu, noņemt liekās un pārslēgties starp tām. "
-"Visbeidzot, tas piedāvā „KRunner“ meklēšanas lauku, ko varat izmantot arī "
-"atvērto logu atrašanai."
+"Pārskats ir pilnekrāna pārklājums, kas parāda visus atvērtos logus un ļauj "
+"ērti piekļūt jebkuram no tiem. Tas parāda arī pašreizējās virtuālās "
+"darbvirsmas, ļaujot pievienot jaunas, noņemt esošās un pārslēgties starp "
+"tām. Visbeidzot, tas piedāvā „KRunner“ darbinātu meklēšanas lauku, kas var "
+"filtrēt arī atvērtos logus."
 
 #: src/qml/pages/powerfulwhenneeded/Overview.qml:44
 #, kde-kuit-format
@@ -1067,10 +1070,10 @@ msgid ""
 "press <shortcut>%2</shortcut> for Grid View, which shows Virtual Desktops in "
 "a grid."
 msgstr ""
-"Pārskatam varat piekļūt, spiežot taustiņu kombināciju <shortcut>%1</"
-"shortcut> vai pārvietojot peles kursoru uz ekrāna augšējo kreiso stūri. "
-"Tāpat varat spiest <shortcut>%2</shortcut>, lai atvērtu režģa skatu, kurā "
-"visas virtuālās darbvirsmas ir redzamas kā režģis."
+"Pārskatam varat piekļūt ar tastatūras saīsni <shortcut>%1</shortcut> vai "
+"pārvietojot peli uz ekrāna augšējo kreiso stūri. Varat arī nospiest "
+"<shortcut>%2</shortcut>, lai atvērtu režģa skatu, kurā virtuālās darbvirsmas "
+"parādītas režģī."
 
 #: src/qml/pages/powerfulwhenneeded/Vaults.qml:22
 #, kde-format
@@ -1088,11 +1091,11 @@ msgid ""
 "Vaults can live inside folders that are synced to cloud storage services "
 "too, providing extra privacy for that content."
 msgstr ""
-"„Plasma“ seifi ļauj izveidot šifrētas mapes, kas saucas <interface>Seifi</"
-"interface>. Katrā seifā varat drošībā no ziņkārīgām acīm uzglabāt savas "
-"paroles, datnes, attēlus un dokumentus. Seifi var dzīvot arī mapēs, kas tiek "
-"sinhronizētas ar mākoņpakalpojumu sniedzējiem, tādējādi saturam nodrošinot "
-"papildu privātuma līmeni."
+"„Plasma“ seifi ļauj izveidot šifrētas mapes, ko sauc par <interface>seifiem</"
+"interface>. Katrā seifā varat droši glabāt paroles, datnes, attēlus un "
+"dokumentus, pasargātus no ziņkārīgām acīm. Seifi var atrasties arī mapēs, "
+"kas tiek sinhronizētas ar mākoņkrātuves pakalpojumiem, tādējādi šim saturam "
+"nodrošinot papildu privātumu."
 
 #: src/qml/pages/powerfulwhenneeded/Vaults.qml:97
 #, kde-format
@@ -1124,23 +1127,21 @@ msgid ""
 "To get started, click the arrow on the <interface>System Tray</interface> to "
 "show hidden items, and then click the <interface>Vaults</interface> icon."
 msgstr ""
-"Lai sāktu, spiediet uz bultiņas <interface>Sistēmas ikonu joslā</interface>. "
-"Tas parādīs paslēptos elementus, bet pēc tam varat klikšķināt uz "
-"<interface>Seifu</interface> ikonas."
+"Lai sāktu, noklikšķiniet uz bultiņas <interface>sistēmas ikonu joslā</"
+"interface>, lai parādītu paslēptos vienumus, un pēc tam noklikšķiniet uz "
+"ikonas <interface>Seifi</interface>."
 
 #: src/qml/pages/SafeMode.qml:23
 #, kde-format
 msgctxt "@title"
 msgid "This is a Safe Mode Session"
-msgstr ""
+msgstr "Šī ir drošā režīma sesija"
 
 #: src/qml/pages/SafeMode.qml:27
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Plasma 6 Supporters"
+#, kde-format
 msgctxt "@action:button"
 msgid "Help & Support"
-msgstr "„Plasma 6“ atbalstītāji"
+msgstr "Palīdzība un atbalsts"
 
 #: src/qml/pages/SafeMode.qml:29
 #, kde-kuit-format
@@ -1149,6 +1150,8 @@ msgid ""
 "https://kde.org/support/<nl/><nl/>Find out more information or ask others "
 "for help with KDE software."
 msgstr ""
+"https://kde.org/support/<nl/><nl/>Uzziniet vairāk vai lūdziet citiem "
+"palīdzību ar KDE programmatūru."
 
 #: src/qml/pages/SafeMode.qml:33 src/qml/pages/Welcome.qml:28
 #, kde-format
@@ -1171,18 +1174,23 @@ msgid ""
 "your regular Plasma session.<nl/><nl/>Here are some actions you can take to "
 "try fixing your regular Plasma session:"
 msgstr ""
+"Jūsu ierastie KDE „Plasma“ un lietotņu iestatījumi ir droši saglabāti "
+"vēlākam laikam, bet pašlaik netiek izmantoti. Tie atkal tiks izmantoti, kad "
+"atgriezīsieties parastajā „Plasma“ sesijā.<nl/><nl/>Lūk, dažas darbības, ko "
+"varat veikt, lai mēģinātu salabot parasto „Plasma“ sesiju:"
 
 #: src/qml/pages/SafeMode.qml:79
 #, kde-format
 msgctxt "@title:row"
 msgid "Clear Cache Files"
-msgstr ""
+msgstr "Notīrīt kešatmiņas datnes"
 
 #: src/qml/pages/SafeMode.qml:80
 #, kde-format
 msgctxt "@info subtitle for Open Config Folder"
 msgid "Safe to try; cache files are automatically regenerated"
 msgstr ""
+"Droši izmēģināt; kešatmiņas datnes tiek automātiski izveidotas no jauna"
 
 #: src/qml/pages/SafeMode.qml:113
 #, kde-format
@@ -1191,18 +1199,20 @@ msgid ""
 "Manual changes made to KDE Plasma and apps while in Safe Mode will be lost "
 "when you return to your regular Plasma session."
 msgstr ""
+"Drošajā režīmā KDE „Plasma“ un lietotnēs veiktās izmaiņas tiks zaudētas, kad "
+"atgriezīsieties parastajā „Plasma“ sesijā."
 
 #: src/qml/pages/SafeMode.qml:116 src/qml/pages/safemode/ClearCache.qml:72
 #, kde-format
 msgctxt "@action:button"
 msgid "E&xit Safe Mode…"
-msgstr ""
+msgstr "&Iziet no drošā režīma…"
 
 #: src/qml/pages/safemode/ClearCache.qml:21
 #, kde-format
 msgctxt "@title"
 msgid "Clear Cache Files"
-msgstr ""
+msgstr "Notīrīt kešatmiņas datnes"
 
 #: src/qml/pages/safemode/ClearCache.qml:33
 #, kde-kuit-format
@@ -1214,12 +1224,17 @@ msgid ""
 "try, as they will be automatically regenerated when needed.<nl/><nl/>Your "
 "customizations will remain untouched."
 msgstr ""
+"KDE „Plasma“, sistēmas pakalpojumi un lietotnes veido kešatmiņas datnes, lai "
+"uzlabotu veiktspēju. Dažreiz tās noveco un var radīt problēmas.<nl/><nl/"
+">Bieži problēma ir citur, taču kešatmiņas notīrīšana nekaitē, jo vajadzības "
+"gadījumā tā tiks automātiski izveidota no jauna.<nl/><nl/>Jūsu pielāgojumi "
+"paliks neskarti."
 
 #: src/qml/pages/safemode/ClearCache.qml:40
 #, kde-format
 msgctxt "@action:button"
 msgid "&Clear Cache Files"
-msgstr ""
+msgstr "&Notīrīt kešatmiņas datnes"
 
 #: src/qml/pages/safemode/ClearCache.qml:54
 #, kde-kuit-format
@@ -1228,18 +1243,21 @@ msgid ""
 "No cache directory was found at <filename>%1</filename>. Cache files do not "
 "need to be cleared."
 msgstr ""
+"Vietā <filename>%1</filename> netika atrasta kešatmiņas mape. Kešatmiņas "
+"datnes nav jānotīra."
 
 #: src/qml/pages/safemode/ClearCache.qml:55
 #, kde-format
 msgctxt "@info"
 msgid "The session environment does not specify a cache directory to clear."
-msgstr ""
+msgstr "Sesijas vide nenorāda kešatmiņas mapi, ko notīrīt."
 
 #: src/qml/pages/safemode/ClearCache.qml:69
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Cache files have been cleared:<nl/><filename>%1</filename> was deleted."
 msgstr ""
+"Kešatmiņas datnes ir notīrītas:<nl/><filename>%1</filename> tika izdzēsta."
 
 #: src/qml/pages/safemode/ClearCache.qml:86
 #, kde-kuit-format
@@ -1248,20 +1266,20 @@ msgid ""
 "Failed to clear the cache at <filename>%1</filename>:<nl/><message>%2</"
 "message>"
 msgstr ""
+"Neizdevās notīrīt kešatmiņu <filename>%1</filename>:<nl/><message>%2</"
+"message>"
 
 #: src/qml/pages/safemode/ClearCache.qml:91
 #, kde-format
 msgctxt "@action:button"
 msgid "&Open Cache Folder"
-msgstr ""
+msgstr "&Atvērt kešatmiņas mapi"
 
 #: src/qml/pages/safemode/ClearCache.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Retry"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Retry"
-msgstr "Atkārtot"
+msgstr "&Mēģināt vēlreiz"
 
 #: src/qml/pages/SimpleByDefault.qml:21
 #, kde-format
@@ -1279,11 +1297,11 @@ msgid ""
 "representation of a typical Plasma Desktop; move the pointer over or click "
 "on something to learn about it!"
 msgstr ""
-"„Plasma“ veidojam, lai jau pašā sākumā darbs ar to būtu vienkāršs un "
-"saprotams. Viss atrodas paredzamās vietās un parasti produktīvam darbam to "
-"nav nepieciešams īpaši konfigurēt.<nl/><nl/>Zemāk ir tipiskas „Plasma“ "
-"darbvirsmas vizuāla reprezentācija — pārvietojiet uz tās peles kursoru vai "
-"klikšķiniet uz redzamajiem objektiem, lai uzzinātu vairāk!"
+"„Plasma“ ir veidota, lai būtu vienkārša un lietojama jau uzreiz. Viss "
+"atrodas tur, kur to gaidāt, un parasti nekas nav jākonfigurē, lai justos "
+"ērti un strādātu produktīvi.<nl/><nl/>Zemāk ir tipiskas „Plasma“ darbvirsmas "
+"vizuāls attēlojums; novietojiet rādītāju virs kāda elementa vai "
+"noklikšķiniet uz tā, lai par to uzzinātu!"
 
 #: src/qml/pages/SimpleByDefault.qml:33
 #, kde-kuit-format
@@ -1295,12 +1313,12 @@ msgid ""
 "appearance of the desktop. You can also choose <interface>Enter Edit Mode</"
 "interface> to add, remove or modify widgets."
 msgstr ""
-"Šī ir „darbvirsma“. Tajā ir redzamas datnes un mapes, kas atrodas jūsu "
-"<filename>Darbvirsmas</filename> mapē. Tāpat arī šajā vietā ir redzamas "
-"logdaļas. Spiediet uz tās ar peles labo pogu un izvēlieties <interface> "
-"Darbvirsma un ekrāntapete...</interface>, lai pielāgotu darbvirsmas izskatu. "
-"Tāpat varat izvēlēties <interface>Ieslēgt rediģēšanas režīmu</interface>, "
-"lai pievienotu, noņemtu vai izmainītu logdaļas."
+"Šī ir „Darbvirsma“. Tā rāda datnes un mapes, kas atrodas jūsu mapē "
+"<filename>Desktop</filename>, un var saturēt logrīkus. Noklikšķiniet uz tās "
+"ar peles labo pogu un izvēlieties <interface>Darbvirsma un fona attēls…</"
+"interface>, lai konfigurētu darbvirsmas izskatu. Varat arī izvēlēties "
+"<interface>Ieiet rediģēšanas režīmā</interface>, lai pievienotu, noņemtu vai "
+"mainītu logrīkus."
 
 #: src/qml/pages/SimpleByDefault.qml:36
 #, kde-kuit-format
@@ -1310,10 +1328,10 @@ msgid ""
 "choose <interface>Show Panel Configuration</interface> to change how it "
 "behaves, which screen edge it lives on, and to add, remove or modify widgets."
 msgstr ""
-"Šis ir „Panelis“ — konteineris, kas satur logdaļas. Spiediet uz tā ar peles "
-"labo pogu un izvēlieties <interface>Rādīt paneļa konfigurāciju</interface>, "
-"lai mainītu tā uzvedību, pie kuras ekrāna daļas tas atrodas, kā arī lai "
-"pievienotu, noņemtu vai mainītu logdaļas."
+"Šis ir „Panelis“ — konteiners logrīku izvietošanai. Noklikšķiniet uz tā ar "
+"peles labo pogu un izvēlieties <interface>Rādīt paneļa konfigurāciju</"
+"interface>, lai mainītu tā uzvedību, ekrāna malu, pie kuras tas atrodas, kā "
+"arī lai pievienotu, noņemtu vai mainītu logrīkus."
 
 #: src/qml/pages/SimpleByDefault.qml:39
 #, kde-format
@@ -1323,9 +1341,9 @@ msgid ""
 "can launch apps, shut down or restart the system, access recent files, and "
 "more. Click on it to get started!"
 msgstr ""
-"Šis ir daudzfunkcionāls „Programmu palaidējs“. Šī logdaļa ļauj palaist "
-"programmas, izslēgt un pārstartēt sistēmu, piekļūt nesen izmantotajām datnēm "
-"un daudz ko citu. Spiediet uz tā un izmēģiniet!"
+"Šis ir „Lietotņu palaidēja“ logrīks — daudzfunkcionāls palaidējs. Šeit varat "
+"palaist lietotnes, izslēgt vai pārstartēt sistēmu, piekļūt nesenajām datnēm "
+"un daudz ko citu. Noklikšķiniet uz tā, lai sāktu!"
 
 #: src/qml/pages/SimpleByDefault.qml:42
 #, kde-format
@@ -1334,18 +1352,12 @@ msgid ""
 "This is the “Task Manager” widget, where you can switch between open apps "
 "and also launch new ones. Drag app icons to re-arrange them."
 msgstr ""
-"Šīs ir „Uzdevumu pārvaldnieks“. Tā ir logdaļa, kas ļauj pārslēgties starp "
-"programmām un arī palaist jaunas. Tajā varat klikšķināt uz ikonām un vilkt, "
-"lai tās pārkārtotu."
+"Šis ir „Uzdevumu pārvaldnieka“ logrīks, ar kuru varat pārslēgties starp "
+"atvērtajām lietotnēm un arī palaist jaunas. Velciet lietotņu ikonas, lai tās "
+"pārkārtotu."
 
 #: src/qml/pages/SimpleByDefault.qml:45
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "This is the “System Tray” widget, which lets you control system functions "
-#| "like changing the volume and connecting to networks. Items will become "
-#| "visible here only when relevant. To see all available items, click the ⌃ "
-#| "arrow next to the clock."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "This is the “System Tray” widget, which lets you control system functions "
@@ -1353,10 +1365,10 @@ msgid ""
 "visible here only when relevant. To see all available items, click the ^ "
 "arrow next to the clock."
 msgstr ""
-"Šī ir „Sistēmas ikonu josla“. Tā ir logdaļa, kas ļauj kontrolēt sistēmas "
-"funkcijas, piemēram, mainīt skaļumu un pievienoties tīkliem. Vienumi tajā ir "
-"redzami, kad tie ir svarīgi. Lai redzētu visus vienumus, spiediet uz "
-"^simbola pie pulksteņa."
+"Šis ir „Sistēmas ikonu joslas“ logrīks, kas ļauj vadīt sistēmas funkcijas, "
+"piemēram, mainīt skaļumu un pieslēgties tīkliem. Vienumi šeit kļūst redzami "
+"tikai tad, kad tie ir aktuāli. Lai redzētu visus pieejamos vienumus, "
+"noklikšķiniet uz bultiņas ^ blakus pulkstenim."
 
 #: src/qml/pages/SimpleByDefault.qml:48
 #, kde-format
@@ -1366,9 +1378,9 @@ msgid ""
 "be also configured to show other timezones and events from your digital "
 "calendars."
 msgstr ""
-"Šis ir „Digitālais pulkstenis“. Spiediet uz tā, lai parādītu kalendāru. "
-"Tāpat varat to pielāgot, lai pulkstenī būtu redzamas laika joslas un "
-"notikumi no kalendāriem."
+"Šis ir „Digitālā pulksteņa“ logrīks. Noklikšķiniet uz tā, lai parādītu "
+"kalendāru. To var konfigurēt arī, lai rādītu citas laika joslas un notikumus "
+"no jūsu digitālajiem kalendāriem."
 
 #: src/qml/pages/SimpleByDefault.qml:51
 #, kde-format
@@ -1378,15 +1390,15 @@ msgid ""
 "open windows so you can access the desktop. Click on it again to bring them "
 "back."
 msgstr ""
-"Šī logdaļa saucas „Paraudzīties uz darbvirsmu“. Kad uz tās nospiedīsiet, uz "
-"laiku paslēpsies visi atvērtie logi, lai jūs varētu piekļūt darbvirsmai. "
-"Spiediet vēlreiz uz tās, lai logus atjaunotu."
+"Šis ir logrīks „Paskatīties uz darbvirsmu“. Noklikšķiniet uz tā, lai uz "
+"laiku paslēptu visus atvērtos logus un piekļūtu darbvirsmai. Noklikšķiniet "
+"vēlreiz, lai tos atjaunotu."
 
 #: src/qml/pages/Welcome.qml:21
 #, kde-format
 msgctxt "@title"
 msgid "Welcome"
-msgstr "Laipni lūgti!"
+msgstr "Laipni lūgti"
 
 #: src/qml/pages/Welcome.qml:23
 #, kde-kuit-format
@@ -1398,10 +1410,11 @@ msgid ""
 "but powerful when needed to help you really get things done. We hope you "
 "love it!"
 msgstr ""
-"%1<nl/><nl/>Šo operētājsistēmu darbina „Plasma“ — bezmaksas atvērtā koda "
-"darbvirsma. To veido starptautiska brīvprātīgo kopiena KDE. Šīs darbvirsmas "
-"mērķis ir būt vienkāršai pēc noklusējuma ērtai darbībai un jaudīgai, kad "
-"vajadzīgs, lai paveiktu visu. Ceram,ka jums patiks!"
+"%1<nl/><nl/>Šajā operētājsistēmā darbojas „Plasma“ — brīva un atvērtā koda "
+"darbvirsmas vide, ko veido KDE, starptautiska brīvprātīgo programmatūras "
+"kopiena. Tā ir veidota, lai pēc noklusējuma būtu vienkārša un ērta, bet "
+"vajadzības gadījumā jaudīga, lai jūs patiešām varētu paveikt darbus. Ceram, "
+"ka jums patiks!"
 
 #: src/qml/pages/Welcome.qml:24
 #, kde-kuit-format
@@ -1414,9 +1427,10 @@ msgid ""
 "done. We hope you love it!"
 msgstr ""
 "Laipni lūgti operētājsistēmā „%1“, kurā darbojas „KDE Plasma“!<nl/><nl/"
-">„Plasma“ ir brīvā un atvērtā koda vide, ko veido KDE — starptautiska "
-"brīvprātīgo kopiena. To veidojam vienkāršu pēc noklusējuma ērtai lietošanai "
-"un jaudīgu, kad vajadzīgs, lai ļautu paveikt visu. Ceram, ka jums patiks!"
+">„Plasma“ ir brīva un atvērtā koda darbvirsmas vide, ko veido KDE, "
+"starptautiska brīvprātīgo programmatūras kopiena. Tā ir veidota, lai pēc "
+"noklusējuma būtu vienkārša un ērta, bet vajadzības gadījumā jaudīga, lai jūs "
+"patiešām varētu paveikt darbus. Ceram, ka jums patiks!"
 
 #: src/qml/pages/Welcome.qml:57
 #, kde-format
@@ -1441,7 +1455,7 @@ msgstr "Attēla ielāde neizdevās"
 msgctxt "@info:placeholder"
 msgid "Could not load <filename>%1</filename>. Make sure it exists."
 msgstr ""
-"Neizdevās ielādēt <filename>%1</filename>. Pārliecinieties, ka tas eksistē."
+"Neizdevās ielādēt <filename>%1</filename>. Pārliecinieties, ka tā pastāv."
 
 #: src/qml/pages/Welcome.qml:122
 #, kde-format
@@ -1449,7 +1463,8 @@ msgctxt "@info"
 msgid ""
 "The KDE mascot Konqi welcomes you to the KDE community for this 30th "
 "anniversary release!"
-msgstr "KDE talismans Konqi jūs aicina KDE kopienā svinēt projekta 30 gadus!"
+msgstr ""
+"KDE talismans Konqi sveic jūs KDE kopienā šajā 30. gadadienas laidienā!"
 
 #: src/release.cpp:74
 #, kde-format
