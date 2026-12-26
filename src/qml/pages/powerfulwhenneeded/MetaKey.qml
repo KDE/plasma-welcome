@@ -167,7 +167,7 @@ Welcome.Page {
 <item>Press <shortcut>Meta+[number keys]</shortcut>: Launch pinned Task Manager apps</item>\
 <item>Press <shortcut>Meta+R</shortcut>: Start a screen recording</item>\
 <item>Press <shortcut>Meta+L</shortcut>: Lock the screen</item>\
-<item>Press <shortcut>Meta+Shift+S</shortcut>: Toggle screen reader on/off</item>\
+<item>Press <shortcut>Meta+Alt+S</shortcut>: Toggle screen reader on/off</item>\
 <item>Press <shortcut>Meta+Alt+P</shortcut>: Move keyboard focus to panel</item>\
 <item>Press <shortcut>Meta+Esc</shortcut>: Launch System Monitor app</item>\
 <item>Press <shortcut>Meta+.</shortcut>: Launch Emoji Selector app</item>\
