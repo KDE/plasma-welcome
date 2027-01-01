@@ -29,7 +29,7 @@ Q_SIGNALS:
 
 private:
     QString m_desktopName;
-    bool m_exists;
+    bool m_exists = false;
     QString m_name;
     QString m_icon;
 };
